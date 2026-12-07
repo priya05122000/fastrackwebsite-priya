@@ -1,0 +1,32 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { Project } from "@/src/types";
+
+export default function ProjectCard({ project }: { project: Project }) {
+  return (
+    <Link href={`/projects/${project.slug}`} className="group flex flex-col gap-4">
+      <div className="relative aspect-4/3 overflow-hidden bg-surface">
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </div>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col gap-1.5">
+          <span className="type-overline text-gray">{project.category}</span>
+          <h3 className="type-h4 uppercase tracking-[0.04em]!">{project.title}</h3>
+        </div>
+        <span
+          aria-hidden
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white"
+        >
+          <ArrowUpRight size={16} />
+        </span>
+      </div>
+    </Link>
+  );
+}
