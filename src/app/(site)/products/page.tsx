@@ -14,6 +14,7 @@ export const metadata = pageMetadata({
 
 export default async function ProductsPage() {
   const { data: products } = await getProducts();
+  
   return (
     <>
       {/* Intro */}
