@@ -1,39 +1,6 @@
-import type { Equipment, Industry, Leader, Testimonial } from "@/src/types";
+import type { Equipment, Leader } from "@/src/types";
 
 // Copy taken from the old site (fasttrackmi.com), with typos fixed.
-
-export const INDUSTRIES: Industry[] = [
-  {
-    slug: "hypermarkets-supermarkets",
-    title: "Hypermarkets & Supermarkets",
-    description: "Shelving, display units, counters and back-of-house storage for retail floors.",
-  },
-  {
-    slug: "hotels-bakeries",
-    title: "Hotels & Bakeries",
-    description: "Commercial kitchen furniture, work tables, racks and bakery equipment.",
-  },
-  {
-    slug: "medical-pharmaceutical",
-    title: "Medical & Pharmaceutical",
-    description: "Hygienic, easy-to-clean stainless steel furniture for clinics, labs and pharma.",
-  },
-  {
-    slug: "food-processing",
-    title: "Food Processing",
-    description: "Food-safe tables, sinks, trolleys and equipment built for wash-down areas.",
-  },
-  {
-    slug: "metal-services",
-    title: "Metal Services",
-    description: "CNC laser cutting, bending, punching and laser welding to your drawings.",
-  },
-  {
-    slug: "metal-structures",
-    title: "Metal Structures",
-    description: "Staircases, railings, frames and architectural metalwork for construction.",
-  },
-];
 
 export const EQUIPMENT: Equipment[] = [
   {
@@ -71,13 +38,3 @@ export const VISION =
 
 export const MISSION =
   "Our mission is to deliver superior stainless steel solutions, meeting the highest standards of hygiene.";
-
-// Real client quotes only, with the client's permission.
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    quote:
-      "Fast Track Metallic delivered high-quality stainless steel products that met our project requirements. Their workmanship, product quality and professional service made the experience smooth and reliable.",
-    // TODO: add the client's name (and company) once they approve being named.
-    meta: "Restaurant industry",
-  },
-];

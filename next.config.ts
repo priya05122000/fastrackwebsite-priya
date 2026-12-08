@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+// Images uploaded in the admin panel are served by the API, so its host must be allowed.
+const apiUrl = new URL(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4001");
+
 const nextConfig: NextConfig = {
   output: "standalone",
   trailingSlash: false,
@@ -24,8 +27,14 @@ const nextConfig: NextConfig = {
     qualities: [60, 70, 75, 80, 90],
     minimumCacheTTL: 31536000,
     unoptimized: process.env.NODE_ENV === "development",
-    // Add the CMS host here once content moves to an API.
-    remotePatterns: [],
+    remotePatterns: [
+      {
+        protocol: apiUrl.protocol.replace(":", "") as "http" | "https",
+        hostname: apiUrl.hostname,
+        port: apiUrl.port,
+        pathname: "/uploads/**",
+      },
+    ],
   },
 
   webpack(config, { isServer }) {

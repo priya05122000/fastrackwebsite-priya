@@ -1,25 +1,26 @@
-import Image from "next/image";
+import MediaImage from "@/src/components/common/MediaImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Section from "@/src/components/common/Section";
 import Reveal from "@/src/components/common/Reveal";
 import TextLink from "@/src/components/common/TextLink";
 import { PROJECTS_HREF } from "@/src/lib/site-links";
-import type { Project, ProjectCategory } from "@/src/types";
+import type { Project } from "@/src/types";
 
-// The three portfolio groups from the client's home page copy, each pictured
-// by the first project in its categories.
-const GROUPS: { title: string; categories: ProjectCategory[] }[] = [
-  { title: "Food processing facilities", categories: ["Food"] },
-  { title: "Hotel & restaurant projects", categories: ["Hotels & Restaurant"] },
-  { title: "Healthcare & retail projects", categories: ["Healthcare", "Retail"] },
+// The three portfolio groups from the client's home page copy. Each is pictured by
+// the first project whose category name matches (categories come from the admin panel).
+const GROUPS: { title: string; match: RegExp }[] = [
+  { title: "Food processing facilities", match: /food/i },
+  { title: "Hotel & restaurant projects", match: /hotel|restaurant/i },
+  { title: "Healthcare & retail projects", match: /health|retail/i },
 ];
 
 export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
   const groups = GROUPS.map((g) => ({
     ...g,
-    project: projects.find((p) => g.categories.includes(p.category)),
-  }));
+    project: projects.find((p) => g.match.test(p.category)),
+  })).filter((g) => g.project);
+  if (groups.length === 0) return null;
 
   return (
     <Section spacing="default" className="bg-surface">
@@ -48,8 +49,8 @@ export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
               className="group grid grid-cols-[96px_1fr_auto] items-center gap-x-5 py-5 md:grid-cols-[160px_40px_1fr_auto] md:gap-x-8 md:py-6"
             >
               <div className="relative aspect-16/10 overflow-hidden bg-white">
-                {group.project && (
-                  <Image
+                {group.project?.image && (
+                  <MediaImage
                     src={group.project.image.src}
                     alt={group.project.image.alt}
                     fill

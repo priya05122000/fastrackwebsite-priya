@@ -5,6 +5,8 @@ import toast from "react-hot-toast";
 import { ArrowRight } from "lucide-react";
 import { SelectField, TextAreaField, TextField } from "@/src/components/ui/FormField";
 import { CONTACT } from "@/src/data/site";
+import { apiPost } from "@/src/lib/api";
+import { getRecaptchaToken, loadRecaptcha } from "@/src/lib/recaptcha";
 import type { Product } from "@/src/types";
 
 type Values = {
@@ -55,13 +57,13 @@ interface EnquiryFormProps {
 
 /**
  * Enquiry form used on the Contact page and in the band above the footer.
- * There is no backend yet, so on submit it opens the visitor's email app with
- * the brief filled in, addressed to the company. To send server-side instead,
- * POST `values` to an API route here.
+ * Submitting saves the enquiry through the API, where the team reads it in the
+ * admin panel under "Appointment requests".
  */
 export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryFormProps) {
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
+  const [sending, setSending] = useState(false);
   const id = (key: keyof Values) => `${idPrefix}-${key}`;
 
   // Preselect the range when arriving from a product page (?product=slug).
@@ -78,8 +80,9 @@ export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryF
     if (errors[key]) setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending) return;
     const found = validate(values);
     setErrors(found);
     const firstInvalid = Object.keys(found)[0] as keyof Values | undefined;
@@ -88,23 +91,32 @@ export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryF
       return;
     }
 
-    const name = `${values.firstName.trim()} ${values.lastName.trim()}`;
-    const productTitle = products.find((p) => p.slug === values.product)?.title ?? "General enquiry";
-    const subject = `Project brief: ${productTitle} (${name})`;
-    const details = [
-      `Name: ${name}`,
-      values.email ? `Email: ${values.email}` : null,
-      `Phone: ${values.phone}`,
-      `Enquiry: ${productTitle}`,
-    ].filter(Boolean);
-    const body = `${details.join("\n")}\n\n${values.message}`;
+    const productTitle = products.find((p) => p.slug === values.product)?.title ?? "General enquiry / custom fabrication";
+    // The API stores name, email, phone and one message, so the nature of the enquiry goes at the top of the message.
+    const message = [`Nature of enquiry: ${productTitle}`, values.message.trim()].filter(Boolean).join("\n\n");
 
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    toast.success("Your email app is opening with your brief. Just press send.");
+    setSending(true);
+    try {
+      const token = await getRecaptchaToken("enquiry");
+      await apiPost("/api/appointment-request/create", {
+        token,
+        name: `${values.firstName.trim()} ${values.lastName.trim()}`,
+        email: values.email.trim() || undefined,
+        phone_number: values.phone.trim(),
+        message,
+      });
+      toast.success("Thank you. We have received your enquiry and will be in touch soon.");
+      setValues(EMPTY);
+    } catch (error) {
+      console.error("[enquiry] not sent:", error);
+      toast.error(`We couldn't send your enquiry. Please try again, or call ${CONTACT.phone.display}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} onFocus={() => void loadRecaptcha().catch(() => {})} noValidate className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
       <TextField id={id("firstName")} label="First name" required autoComplete="given-name" value={values.firstName} onChange={(e) => set("firstName", e.target.value)} error={errors.firstName} />
       <TextField id={id("lastName")} label="Last name" required autoComplete="family-name" value={values.lastName} onChange={(e) => set("lastName", e.target.value)} error={errors.lastName} />
       <TextField id={id("email")} label="Email" type="email" autoComplete="email" value={values.email} onChange={(e) => set("email", e.target.value)} error={errors.email} />
@@ -157,9 +169,10 @@ export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryF
       <div className="shrink-0">
         <button
           type="submit"
-          className="group type-label inline-flex items-center gap-2 border-b border-primary pb-1 text-primary transition-opacity hover:opacity-70"
+          disabled={sending}
+          className="group type-label inline-flex items-center gap-2 border-b border-primary pb-1 text-primary transition-opacity hover:opacity-70 disabled:opacity-50"
         >
-          Submit enquiry
+          {sending ? "Sending…" : "Submit enquiry"}
           <ArrowRight aria-hidden size={14} className="transition-transform group-hover:translate-x-0.5" />
         </button>
       </div>

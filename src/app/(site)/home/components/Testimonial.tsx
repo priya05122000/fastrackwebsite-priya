@@ -4,13 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Section from "@/src/components/common/Section";
 import Reveal from "@/src/components/common/Reveal";
-import { TESTIMONIALS } from "@/src/data/company";
+import type { Testimonial as TestimonialItem } from "@/src/types";
 
 const AUTOPLAY_MS = 6000;
 
 /** Client reviews: centred quote; with more than one review it fades between them. */
-export default function Testimonial() {
-  const items = TESTIMONIALS;
+export default function Testimonial({ items }: { items: TestimonialItem[] }) {
   const multiple = items.length > 1;
   const [active, setActive] = useState(0);
   const pausedRef = useRef(false);

@@ -2,16 +2,16 @@
 
 import { useMemo, useState } from "react";
 import ProjectCard from "@/src/components/cards/ProjectCard";
-import type { Project, ProjectCategory } from "@/src/types";
+import type { Project } from "@/src/types";
 
-type Filter = "All" | ProjectCategory;
+type Filter = string;
 
 export default function ProjectGallery({
   projects,
   categories,
 }: {
   projects: Project[];
-  categories: ProjectCategory[];
+  categories: string[];
 }) {
   const [filter, setFilter] = useState<Filter>("All");
 

@@ -11,6 +11,7 @@ import ContactCta from "@/src/components/common/ContactCta";
 import { getProducts } from "@/src/service/products";
 import { getProjects } from "@/src/service/projects";
 import { getBlogList } from "@/src/service/blogs";
+import { getTestimonials } from "@/src/service/testimonials";
 import { baseOpenGraph } from "@/src/lib/seo";
 
 const TITLE = "Stainless Steel Fabrication Mumbai | Fast Track Metallic";
@@ -25,17 +26,22 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [products, projects, blogs] = await Promise.all([getProducts(), getProjects(), getBlogList()]);
+  const [products, projects, blogs, testimonials] = await Promise.all([
+    getProducts(),
+    getProjects(),
+    getBlogList(),
+    getTestimonials(),
+  ]);
 
   return (
     <>
       <HeroBanner />
       <AboutTeaser />
-      <ProductsSection products={products.data} />
+      <ProductsSection products={products.data.slice(0, 12)} />
       <WhyChooseUs />
       <ProjectsTeaser projects={projects.data} />
       <WorkProcess />
-      <Testimonial />
+      <Testimonial items={testimonials.data} />
       <LatestBlogs posts={blogs.data.slice(0, 3)} />
       <ContactCta title="Every project starts with an idea. Let's start yours." text="" />
     </>

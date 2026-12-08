@@ -1,6 +1,5 @@
-// Shared content types. Today they describe the static data in src/data;
-// keep them in step with the CMS API's shape when content moves there
-// (same ApiListResponse/ApiSingleResponse envelope as the beach hotel site).
+// Shared content types. Products, projects, blogs, partners and testimonials
+// are mapped from the Fastrack API by the files in src/service.
 
 export interface ApiListResponse<T> {
   success: boolean;
@@ -17,41 +16,48 @@ export interface ImageAsset {
   alt: string;
 }
 
-export interface Product {
+/** A product category from the admin panel ("Product categories"). */
+export interface ProductCategory {
+  id: string;
   slug: string;
-  title: string;
-  /** One line for cards and meta descriptions. */
-  summary: string;
-  /** Paragraphs for the detail page. */
-  description: string[];
-  image: ImageAsset;
-  features: string[];
-  applications: string[];
-  /** Industries (by slug) this range serves. */
-  industries: string[];
+  name: string;
 }
 
-export type ProjectCategory =
-  | "Architecture"
-  | "Food"
-  | "Healthcare"
-  | "Hotels & Restaurant"
-  | "Retail";
-
-export interface Project {
+export interface Product {
+  id: string;
   slug: string;
   title: string;
-  category: ProjectCategory;
+  /** One line for cards and meta descriptions (may be empty). */
   summary: string;
-  image: ImageAsset;
-  /** Paragraphs for the detail page. */
-  description: string[];
-  /** Items of work delivered. */
-  scope: string[];
-  /** Main material, e.g. "Stainless steel". */
-  material: string;
-  /** Slug of the product range this work belongs to, if any. */
-  product?: string;
+  /** Sanitised HTML written in the admin panel (may be empty). */
+  descriptionHtml: string;
+  /** Main picture, if one has been uploaded. */
+  image?: ImageAsset;
+  /** Second picture, if one has been uploaded. */
+  secondaryImage?: ImageAsset;
+  categoryId?: string;
+}
+
+/** A project category from the admin panel ("Project categories"). */
+export interface ProjectCategory {
+  id: string;
+  slug: string;
+  name: string;
+}
+
+export interface Project {
+  id: string;
+  slug: string;
+  title: string;
+  /** Name of the project category ("" if it has none). */
+  category: string;
+  categoryId?: string;
+  /** Short note for cards and meta descriptions (may be empty). */
+  summary: string;
+  /** Sanitised HTML written in the admin panel (may be empty). */
+  descriptionHtml: string;
+  image?: ImageAsset;
+  location?: string;
 }
 
 export interface BlogPost {
@@ -74,12 +80,6 @@ export interface BlogPost {
 export interface Client {
   name: string;
   logo: string;
-}
-
-export interface Industry {
-  slug: string;
-  title: string;
-  description: string;
 }
 
 export interface Equipment {

@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
 import CommonBanner from "@/src/components/common/CommonBanner";
 import Section from "@/src/components/common/Section";
 import Eyebrow from "@/src/components/common/Eyebrow";
@@ -9,15 +7,15 @@ import Button from "@/src/components/common/Button";
 import Reveal from "@/src/components/common/Reveal";
 import ProductCard from "@/src/components/cards/ProductCard";
 import { getProductBySlug, getProducts } from "@/src/service/products";
-import { INDUSTRIES } from "@/src/data/company";
+import MediaImage from "@/src/components/common/MediaImage";
+import { excerpt, isBlankHtml } from "@/src/lib/html";
 import { pageMetadata } from "@/src/lib/seo";
 import { ENQUIRY_HREF } from "@/src/lib/site-links";
 
-// Only the known product slugs exist; anything else is a 404.
-export const dynamicParams = false;
-
+// Products added in the admin panel later are rendered on first visit (and cached for a minute);
+// an unknown slug is a 404.
 export async function generateStaticParams() {
-  const { data } = await getProducts();
+  const { data } = await getProducts().catch(() => ({ data: [] }));
   return data.map((p) => ({ slug: p.slug }));
 }
 
@@ -27,9 +25,10 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   if (!product) return {};
   return pageMetadata({
     title: product.title,
-    description: product.summary,
+    description:
+      product.summary || excerpt(product.descriptionHtml) || `${product.title}, fabricated to order by Fasttrack Metallic in Sharjah, UAE.`,
     path: `/products/${product.slug}`,
-    image: { url: product.image.src, alt: product.image.alt },
+    image: product.image ? { url: product.image.src, alt: product.image.alt } : undefined,
   });
 }
 
@@ -40,15 +39,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   const index = all.findIndex((p) => p.slug === product.slug);
   const others = all.filter((p) => p.slug !== product.slug).slice(0, 3);
-  const industries = INDUSTRIES.filter((i) => product.industries.includes(i.slug));
+  const hasDescription = !isBlankHtml(product.descriptionHtml);
 
   return (
     <>
       <CommonBanner
         eyebrow={`Product range ${String(index + 1).padStart(2, "0")}`}
         title={product.title}
-        intro={product.summary}
-        image={product.image.src}
+        intro={product.summary || undefined}
+        image={product.image?.src}
         breadcrumbs={[{ label: "Products", href: "/products" }, { label: product.title }]}
       />
 
@@ -56,59 +55,29 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
           <Reveal className="flex flex-col gap-6" childrenMode stagger={0.08}>
             <Eyebrow>Overview</Eyebrow>
-            {product.description.map((para) => (
-              <p key={para} className="type-body-lg text-gray first-of-type:text-charcoal">
-                {para}
+            {hasDescription ? (
+              <div className="blog-content" dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
+            ) : (
+              <p className="type-body-lg text-gray">
+                Contact us for the specification, sizes and finishes available for this range.
               </p>
-            ))}
-            <div className="grid gap-8 border-t border-line pt-8 sm:grid-cols-2">
-              <div>
-                <h2 className="type-h5 uppercase tracking-[0.04em]! mb-4">Key features</h2>
-                <ul className="flex flex-col gap-3">
-                  {product.features.map((f) => (
-                    <li key={f} className="type-body-sm flex gap-3 text-gray">
-                      <Check aria-hidden size={18} className="mt-0.5 shrink-0 text-accent" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h2 className="type-h5 uppercase tracking-[0.04em]! mb-4">Typical applications</h2>
-                <ul className="flex flex-col gap-3">
-                  {product.applications.map((a) => (
-                    <li key={a} className="type-body-sm flex gap-3 text-gray">
-                      <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
-                      {a}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            )}
           </Reveal>
 
           <Reveal className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
-            <div className="relative aspect-4/3 overflow-hidden clip-corner">
-              <Image src={product.image.src} alt={product.image.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-            </div>
+            {product.image && (
+              <div className="relative aspect-4/3 overflow-hidden bg-catalogue clip-corner">
+                <div className="absolute inset-6">
+                  <MediaImage src={product.image.src} alt={product.image.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-contain" />
+                </div>
+              </div>
+            )}
             <div className="flex flex-col gap-5 bg-primary p-8 text-white">
               <p className="type-h4 uppercase tracking-[0.04em]!">Get a quote for this range</p>
               <p className="type-body-sm text-white/70">
                 Share your layout, drawings or measurements and we&apos;ll come back with options and a quote.
               </p>
               <Button href={`${ENQUIRY_HREF.split("#")[0]}?product=${product.slug}#enquiry`} variant="light">Request a quote</Button>
-              {industries.length > 0 && (
-                <div className="border-t border-white/10 pt-5">
-                  <p className="type-label mb-3 text-white/60">Industries served</p>
-                  <ul className="flex flex-wrap gap-2">
-                    {industries.map((i) => (
-                      <li key={i.slug} className="type-label border border-white/15 px-3 py-1.5 text-white/85">
-                        {i.title}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </div>
           </Reveal>
         </div>

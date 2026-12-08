@@ -217,6 +217,16 @@
 }
 
 /* Top padding for the first section on a page, clearing the fixed navbar. */
+/* Product catalogue backdrop: soft studio sweep with a faint floor shadow, behind
+   the transparent product cut-outs (card frames, home carousel, detail page). */
+@utility bg-catalogue {
+  background-color: #e9edf2;
+  background-image:
+    radial-gradient(ellipse 42% 5% at 50% 86%, rgb(13 27 46 / 0.16), transparent 75%),
+    linear-gradient(to bottom, transparent 58%, rgb(13 27 46 / 0.05) 64%, rgb(13 27 46 / 0.02) 100%),
+    radial-gradient(ellipse 85% 75% at 50% 38%, #ffffff 0%, #f4f6f9 45%, #e3e8ee 100%);
+}
+
 @utility page-top {
   padding-top: calc(var(--spacing) * 40);
   @variant lg {

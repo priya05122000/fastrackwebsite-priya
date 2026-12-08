@@ -3,7 +3,7 @@ import Link from "next/link";
 import Section from "@/src/components/common/Section";
 import SocialIconLinks from "@/src/components/common/SocialIconLinks";
 import { CONTACT, SITE_NAME } from "@/src/data/site";
-import { PRODUCTS } from "@/src/data/products";
+import { getProducts } from "@/src/service/products";
 import { LEGAL_LINKS, MAILTO_HREF, NAV_LINKS, TEL_HREF } from "@/src/lib/site-links";
 
 const linkClass = "type-body-sm text-white/80 transition-colors hover:text-white";
@@ -17,7 +17,9 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   );
 }
 
-export default function Footer() {
+export default async function Footer() {
+  // The footer lists the first few products; the full list is on /products.
+  const products = (await getProducts().catch(() => ({ data: [] }))).data.slice(0, 6);
   return (
     <footer id="footer" className="bg-primary-dark text-white">
       <Section width="full" paddingX="gutter" className="pt-16 pb-8 lg:pt-20">
@@ -32,7 +34,7 @@ export default function Footer() {
           </div>
 
           <Column title="Products">
-            {PRODUCTS.map((product) => (
+            {products.map((product) => (
               <li key={product.slug}>
                 <Link href={`/products/${product.slug}`} className={linkClass}>{product.title}</Link>
               </li>

@@ -1,8 +1,8 @@
 import Section from "@/src/components/common/Section";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Reveal from "@/src/components/common/Reveal";
-import ProductCard from "@/src/components/cards/ProductCard";
-import { getProducts } from "@/src/service/products";
+import ProductGrid from "./components/ProductGrid";
+import { getProductCategories, getProducts } from "@/src/service/products";
 import { pageMetadata } from "@/src/lib/seo";
 
 export const metadata = pageMetadata({
@@ -13,8 +13,8 @@ export const metadata = pageMetadata({
 });
 
 export default async function ProductsPage() {
-  const { data: products } = await getProducts();
-  
+  const [{ data: products }, { data: categories }] = await Promise.all([getProducts(), getProductCategories()]);
+
   return (
     <>
       {/* Intro */}
@@ -34,17 +34,11 @@ export default async function ProductsPage() {
         <div className="border-t border-line pt-12 lg:pt-16">
           <Reveal className="flex flex-col gap-4" childrenMode stagger={0.08}>
             <Eyebrow>Product ranges</Eyebrow>
-            <h2 className="type-display-sm uppercase tracking-[0.04em]!">Five ranges, one standard</h2>
+            <h2 className="type-display-sm uppercase tracking-[0.04em]!">Browse our ranges</h2>
           </Reveal>
-          <Reveal
-            className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3"
-            childrenMode
-            stagger={0.08}
-          >
-            {products.map((product, i) => (
-              <ProductCard key={product.slug} product={product} index={i} />
-            ))}
-          </Reveal>
+          <div className="mt-10 lg:mt-12">
+            <ProductGrid products={products} categories={categories} />
+          </div>
         </div>
       </Section>
     </>
