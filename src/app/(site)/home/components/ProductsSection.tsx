@@ -123,7 +123,7 @@ function ProductsCarousel({ products }: { products: Product[] }) {
                   <div className="relative aspect-square overflow-hidden bg-catalogue">
                     {p.image && (
                       // Inner padding so wide products never touch the frame's edges.
-                      <div className="absolute inset-4">
+                      <div className="absolute inset-10">
                         <MediaImage
                           src={p.image.src}
                           alt={clone ? "" : p.image.alt}
