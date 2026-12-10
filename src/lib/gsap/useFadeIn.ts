@@ -6,13 +6,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "./config";
 
-export type FadeVariant = "up" | "left" | "right" | "zoom";
+export type FadeVariant = "up" | "zoom";
 
 /** Starting state for each entrance style; everything animates to its natural position. */
 export function fadeFrom(variant: FadeVariant, y: number, opacity: number): gsap.TweenVars {
   switch (variant) {
-    case "left": return { opacity, x: -48, y: 0 };
-    case "right": return { opacity, x: 48, y: 0 };
     case "zoom": return { opacity, scale: 0.92, y: 0 };
     default: return { opacity, y };
   }

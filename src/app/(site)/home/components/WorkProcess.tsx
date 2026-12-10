@@ -29,7 +29,7 @@ export default function WorkProcess() {
         onMouseEnter={() => { pausedRef.current = true; }}
         onMouseLeave={() => { pausedRef.current = false; }}
       >
-        <Reveal variant="left" className="flex flex-col" childrenMode stagger={0.08}>
+        <Reveal className="flex flex-col" childrenMode stagger={0.08}>
           <p className="type-overline text-gray">Engineering &amp; fabrication</p>
           <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">
             Precision engineering &amp; manufacturing expertise
@@ -70,7 +70,7 @@ export default function WorkProcess() {
           </div>
         </Reveal>
 
-        <Reveal variant="right" className="relative aspect-4/3 overflow-hidden bg-white">
+        <Reveal className="relative aspect-4/3 overflow-hidden bg-white">
           {EQUIPMENT.map((item, i) => (
             <Image
               key={item.title}

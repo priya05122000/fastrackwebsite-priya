@@ -134,7 +134,7 @@ export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryF
         email: values.email.trim() || undefined,
         phone_number: values.phone.trim(),
         message,
-        website: trap,
+        hp_field: trap,
       });
       toast.success("Thank you. We have received your enquiry and will be in touch soon.");
       setValues(EMPTY);
@@ -153,8 +153,8 @@ export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryF
   return (
     <form onSubmit={onSubmit} aria-busy={sending} onFocus={() => void loadRecaptcha().catch(() => {})} noValidate className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor={`${idPrefix}-website`}>Leave this field empty</label>
-        <input id={`${idPrefix}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+        <label htmlFor={`${idPrefix}-trap`}>Leave this field empty</label>
+        <input id={`${idPrefix}-trap`} name="hp_field" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
       </div>
       <TextField id={id("firstName")} label="First name" required maxLength={50} autoComplete="given-name" value={values.firstName} onChange={(e) => set("firstName", e.target.value)} error={errors.firstName} />
       <TextField id={id("lastName")} label="Last name" required maxLength={50} autoComplete="family-name" value={values.lastName} onChange={(e) => set("lastName", e.target.value)} error={errors.lastName} />

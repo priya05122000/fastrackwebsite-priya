@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       {/* Overview + project facts */}
       <Section spacing="default">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal variant="left" className="flex flex-col lg:col-span-7" childrenMode stagger={0.08}>
+          <Reveal className="flex flex-col lg:col-span-7" childrenMode stagger={0.08}>
             <Eyebrow>Project overview</Eyebrow>
             <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">{project.title}</h2>
             {hasDescription && (
@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             )}
           </Reveal>
 
-          <Reveal variant="right" className="lg:col-span-4 lg:col-start-9">
+          <Reveal className="lg:col-span-4 lg:col-start-9">
             <div className="flex flex-col gap-6 border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-28">
               <p className="type-overline text-gray">Project details</p>
               <dl className="flex flex-col">

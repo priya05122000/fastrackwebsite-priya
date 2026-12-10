@@ -20,7 +20,7 @@ export default function WhyChooseUs() {
           />
         </Reveal>
 
-        <Reveal variant="left" className="flex flex-col lg:col-span-5" childrenMode stagger={0.08}>
+        <Reveal className="flex flex-col lg:col-span-5" childrenMode stagger={0.08}>
           <p className="type-overline text-white/60">About us</p>
           <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">
             Stainless steel manufacturing &amp; fabrication expertise
@@ -43,7 +43,7 @@ export default function WhyChooseUs() {
           </div>
         </Reveal>
 
-        <Reveal variant="right" className="relative mx-auto w-full max-w-md lg:col-span-5">
+        <Reveal className="relative mx-auto w-full max-w-md lg:col-span-5">
           <div className="relative aspect-4/5 overflow-hidden">
             <Image
               src="/home/why-choose-us.webp"

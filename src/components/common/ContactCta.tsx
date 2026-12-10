@@ -21,7 +21,7 @@ export default async function ContactCta({
   return (
     <Section spacing="default">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <Reveal variant="left" className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
+        <Reveal className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
           <Eyebrow>Quick support</Eyebrow>
           <h2 className="type-display-sm uppercase tracking-[0.04em]!">{title}</h2>
           {text && <p className="type-body-sm mt-2 max-w-md text-gray">{text}</p>}
@@ -31,7 +31,7 @@ export default async function ContactCta({
           </div>
         </Reveal>
 
-        <Reveal variant="right" className="border border-line bg-surface p-6 sm:p-8 lg:col-span-7">
+        <Reveal className="border border-line bg-surface p-6 sm:p-8 lg:col-span-7">
           <EnquiryForm products={products} idPrefix="cta" />
         </Reveal>
       </div>

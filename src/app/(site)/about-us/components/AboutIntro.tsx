@@ -7,7 +7,7 @@ export default function AboutIntro() {
   return (
     <Section className="page-top pb-16 md:pb-20">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <Reveal variant="left" className="relative aspect-4/5 overflow-hidden bg-surface lg:col-span-5">
+        <Reveal className="relative aspect-4/5 overflow-hidden bg-surface lg:col-span-5">
           <Image
             src="/about/intro.webp"
             alt="Fabricator grinding a steel part in the workshop"
@@ -18,7 +18,7 @@ export default function AboutIntro() {
           />
         </Reveal>
 
-        <Reveal variant="right" className="flex flex-col lg:col-span-6 lg:col-start-7" childrenMode stagger={0.08}>
+        <Reveal className="flex flex-col lg:col-span-6 lg:col-start-7" childrenMode stagger={0.08}>
           <p className="type-overline text-gray">Fast Track Metallic · About us</p>
           <h1 className="type-display-md uppercase tracking-[0.04em]! mt-4">
             We make stainless steel work for business.

@@ -73,7 +73,7 @@ export default async function ContactPage() {
       {/* Form */}
       <Section spacing="default" id="enquiry" className="scroll-mt-16 bg-surface">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
-          <Reveal variant="left" className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
+          <Reveal className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
             <Eyebrow>Quick support</Eyebrow>
             <h2 className="type-display-sm uppercase tracking-[0.04em]!">Send an enquiry</h2>
             <p className="type-body-sm mt-2 max-w-md text-gray">
@@ -85,7 +85,7 @@ export default async function ContactPage() {
               <a href={MAILTO_HREF} className="hover:text-primary">{CONTACT.email}</a>
             </div>
           </Reveal>
-          <Reveal variant="right" className="border border-line bg-white p-6 sm:p-8 lg:col-span-7">
+          <Reveal className="border border-line bg-white p-6 sm:p-8 lg:col-span-7">
             <EnquiryForm products={products} />
           </Reveal>
         </div>

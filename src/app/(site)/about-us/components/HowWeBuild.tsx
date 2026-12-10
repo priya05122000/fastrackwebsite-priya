@@ -15,7 +15,7 @@ export default function HowWeBuild() {
       <div>
         <Eyebrow>Our process</Eyebrow>
         <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">How we build</h2>
-        <Reveal as="ol" variant="left" className="mt-10" childrenMode stagger={0.08}>
+        <Reveal as="ol" className="mt-10" childrenMode stagger={0.08}>
           {STEPS.map((item, i) => (
             <li
               key={item.title}

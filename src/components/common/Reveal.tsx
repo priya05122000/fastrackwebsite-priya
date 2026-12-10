@@ -10,7 +10,7 @@ interface RevealProps {
   childrenMode?: boolean;
   stagger?: number;
   y?: number;
-  /** Entrance style: rise (default), slide from the left/right, or zoom in. */
+  /** Entrance style: rise (default) or zoom in. */
   variant?: FadeVariant;
   as?: "div" | "ul" | "ol";
 }
