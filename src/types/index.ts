@@ -36,6 +36,10 @@ export interface Product {
   /** Second picture, if one has been uploaded. */
   secondaryImage?: ImageAsset;
   categoryId?: string;
+  /** SEO title set in the admin panel (may be empty: the product title is used). */
+  metaTitle: string;
+  /** SEO description set in the admin panel (may be empty: the summary is used). */
+  metaDescription: string;
 }
 
 /** A project category from the admin panel ("Project categories"). */
@@ -58,6 +62,10 @@ export interface Project {
   descriptionHtml: string;
   image?: ImageAsset;
   location?: string;
+  /** SEO title set in the admin panel (empty: the project title is used). */
+  metaTitle?: string;
+  /** SEO description set in the admin panel (empty: the summary is used). */
+  metaDescription?: string;
 }
 
 export interface BlogPost {
@@ -75,6 +83,10 @@ export interface BlogPost {
   contentHtml: string;
   /** Drafts are hidden from the blog list, detail pages and sitemap. */
   is_published: boolean;
+  /** SEO title set in the admin panel (empty: the post title is used). */
+  metaTitle?: string;
+  /** SEO description set in the admin panel (empty: the excerpt is used). */
+  metaDescription?: string;
 }
 
 export interface Client {

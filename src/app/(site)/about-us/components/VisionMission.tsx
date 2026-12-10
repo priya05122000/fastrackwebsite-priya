@@ -17,8 +17,8 @@ export default function VisionMission() {
       <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         <Reveal className="relative aspect-4/3 overflow-hidden lg:col-span-5 lg:aspect-4/5">
           <Image
-            src="/projects/kitchen.webp"
-            alt="Stainless steel commercial kitchen fabricated by Fasttrack"
+            src="/about/mission-kitchen.webp"
+            alt="Stainless steel commercial kitchen with hood and hanging pans, fabricated by Fasttrack"
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"
             className="object-cover"

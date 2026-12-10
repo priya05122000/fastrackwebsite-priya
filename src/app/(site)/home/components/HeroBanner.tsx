@@ -7,7 +7,7 @@ import { useIsomorphicLayoutEffect } from "@/src/hooks/useIsomorphicLayoutEffect
 import { applyLinesSlideUp } from "@/src/lib/gsap/useSplitSlideUp";
 import { prefersReducedMotion } from "@/src/lib/gsap/config";
 import { GUTTER_X } from "@/src/lib/layout";
-import CountUp from "@/src/components/common/CountUp";
+import RollingNumber from "@/src/components/common/RollingNumber";
 import { STATS } from "@/src/data/company";
 
 const LINES = [
@@ -65,8 +65,8 @@ export default function HeroBanner() {
     >
       <div data-hero-img className="absolute inset-0 -z-20 scale-110">
         <Image
-          src="/projects/stair.webp"
-          alt="Stainless steel staircase with cable balustrade in a bright white stairwell"
+          src="/home/hero-kitchen.webp"
+          alt="Stainless steel commercial kitchen fabricated by Fasttrack"
           fill
           priority
           sizes="100vw"
@@ -115,7 +115,7 @@ export default function HeroBanner() {
                 <dt className="type-overline order-2 text-gray">
                   {stat.label}
                 </dt>
-                <dd className="type-display-sm order-1"><CountUp value={stat.value} /></dd>
+                <dd className="type-display-sm order-1"><RollingNumber value={stat.value} /></dd>
               </div>
             ))}
           </dl>

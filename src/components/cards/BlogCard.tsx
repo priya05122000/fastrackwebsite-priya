@@ -3,7 +3,8 @@ import MediaImage from "@/src/components/common/MediaImage";
 import { formatDate } from "@/src/lib/date";
 import type { BlogPost } from "@/src/types";
 
-export default function BlogCard({ post }: { post: BlogPost }) {
+export default function BlogCard({ post, headingLevel = "h3" }: { post: BlogPost; headingLevel?: "h2" | "h3" }) {
+  const Heading = headingLevel;
   const date = formatDate(post.publishedAt);
   return (
     <Link href={`/blog/${post.slug}`} className="group flex h-full flex-col gap-4">
@@ -21,7 +22,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
         {date && <>{date} · </>}
         {post.readMinutes} min read
       </p>
-      <h3 className="type-h5 -mt-1 transition-opacity group-hover:opacity-70">{post.title}</h3>
+      <Heading className="type-h5 uppercase tracking-[0.04em]! -mt-1 transition-opacity group-hover:opacity-70">{post.title}</Heading>
       {post.excerpt && <p className="type-body-sm -mt-1 line-clamp-3 text-gray">{post.excerpt}</p>}
     </Link>
   );

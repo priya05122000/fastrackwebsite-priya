@@ -13,6 +13,7 @@ export default function AboutTeaser() {
         aria-hidden
         width={1249}
         height={250}
+        sizes="100vw"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full translate-y-[10%] select-none opacity-[0.02]"
       />
       <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-16">

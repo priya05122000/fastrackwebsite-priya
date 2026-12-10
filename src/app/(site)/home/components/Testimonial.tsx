@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight, Star, UserRound } from "lucide-react";
 import MediaImage from "@/src/components/common/MediaImage";
 import Section from "@/src/components/common/Section";
@@ -31,7 +32,17 @@ export default function Testimonial({ items }: { items: TestimonialItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <Section spacing="default" width="narrow">
+    <Section spacing="default" width="narrow" className="isolate overflow-hidden">
+      {/* Industrial photo at 10% opacity, faded into white at the top and bottom. */}
+      <Image
+        src="/home/testimonial-bg.webp"
+        alt=""
+        aria-hidden
+        fill
+        sizes="100vw"
+        className="-z-20 object-cover opacity-10"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-white via-white/30 to-white" />
       <Reveal variant="zoom" className="flex flex-col items-center text-center">
         <p className="type-overline text-gray">Client testimonials</p>
         <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">

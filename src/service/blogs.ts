@@ -13,6 +13,8 @@ interface ApiBlog {
   description: string;
   is_published: boolean;
   is_active: boolean;
+  meta_title?: string | null;
+  meta_description?: string | null;
   published_at: string | null;
   created_at: string | null;
   updated_at: string | null;
@@ -33,6 +35,8 @@ function toPost(b: ApiBlog): BlogPost {
     tags: b.tags ?? [],
     contentHtml: cleanHtml(b.description),
     is_published: true,
+    metaTitle: b.meta_title?.trim() ?? "",
+    metaDescription: b.meta_description?.trim() ?? "",
   };
 }
 

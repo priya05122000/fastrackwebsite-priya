@@ -1,3 +1,4 @@
+import { Mail, Phone } from "lucide-react";
 import Section from "./Section";
 import Eyebrow from "./Eyebrow";
 import Reveal from "./Reveal";
@@ -25,9 +26,15 @@ export default async function ContactCta({
           <Eyebrow>Quick support</Eyebrow>
           <h2 className="type-display-sm uppercase tracking-[0.04em]!">{title}</h2>
           {text && <p className="type-body-sm mt-2 max-w-md text-gray">{text}</p>}
-          <div className="type-body-sm mt-2 flex flex-col gap-1 text-gray">
-            <a href={TEL_HREF} className="hover:text-primary">{CONTACT.phone.display}</a>
-            <a href={MAILTO_HREF} className="hover:text-primary">{CONTACT.email}</a>
+          <div className="type-body-sm mt-2 flex flex-col gap-2 text-gray">
+            <a href={TEL_HREF} className="inline-flex items-center gap-3 hover:text-primary">
+              <Phone aria-hidden size={16} className="shrink-0 text-primary" />
+              {CONTACT.phone.display}
+            </a>
+            <a href={MAILTO_HREF} className="inline-flex items-center gap-3 hover:text-primary">
+              <Mail aria-hidden size={16} className="shrink-0 text-primary" />
+              {CONTACT.email}
+            </a>
           </div>
         </Reveal>
 

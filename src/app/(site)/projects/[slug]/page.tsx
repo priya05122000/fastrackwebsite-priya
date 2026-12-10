@@ -26,10 +26,14 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const project = await getProjectBySlug(slug);
   if (!project) return {};
   return pageMetadata({
-    title: project.title,
+    title: project.metaTitle || project.title,
     description:
-      project.summary || excerpt(project.descriptionHtml) || `${project.title}, a project by Fasttrack Metallic in the UAE.`,
+      project.metaDescription ||
+      project.summary ||
+      excerpt(project.descriptionHtml) ||
+      `${project.title}, a project by Fasttrack Metallic in the UAE.`,
     path: `/projects/${project.slug}`,
+    exact: Boolean(project.metaTitle && project.metaDescription),
     image: project.image ? { url: project.image.src, alt: project.image.alt } : undefined,
   });
 }
@@ -60,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         eyebrow={`Project ${String(index + 1).padStart(2, "0")}${project.category ? ` · ${project.category}` : ""}`}
         title={project.title}
         intro={project.summary || undefined}
-        image={project.image?.src}
+        image="/common/banner-detail.webp"
         breadcrumbs={[{ label: "Projects", href: PROJECTS_HREF }, { label: project.title }]}
       />
 
@@ -72,6 +76,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">{project.title}</h2>
             {hasDescription && (
               <div className="blog-content mt-6" dangerouslySetInnerHTML={{ __html: project.descriptionHtml }} />
+            )}
+            {project.image && (
+              <div className="relative mt-10 aspect-2/1 overflow-hidden bg-surface">
+                <MediaImage src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+              </div>
             )}
           </Reveal>
 
@@ -86,16 +95,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   </div>
                 ))}
               </dl>
-              <Button href={ENQUIRY_HREF}>Start a similar project</Button>
+              <Button href={ENQUIRY_HREF} className="self-start">Start a similar project</Button>
             </div>
           </Reveal>
         </div>
 
-        {project.image && (
-          <Reveal variant="zoom" className="relative mt-16 aspect-16/9 overflow-hidden bg-surface lg:mt-20 lg:aspect-21/9">
-            <MediaImage src={project.image.src} alt={project.image.alt} fill sizes="100vw" className="object-cover" />
-          </Reveal>
-        )}
       </Section>
 
       {/* Previous / next + related */}

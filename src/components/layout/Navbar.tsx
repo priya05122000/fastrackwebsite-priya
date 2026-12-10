@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { prefersReducedMotion } from "@/src/lib/gsap/config";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +20,10 @@ export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // The panel stays mounted until its closing animation has finished.
+  const [shown, setShown] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  if (open && !shown) setShown(true);
   // Close the menu on navigation (render-time reset, no effect needed).
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
@@ -42,6 +48,35 @@ export default function Navbar() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // Open: the panel wipes down from the top, then its content rises in one by one. Close: wipes back up.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || !shown) return;
+    if (prefersReducedMotion()) {
+      if (!open) gsap.delayedCall(0, () => setShown(false));
+      return;
+    }
+    const items = panel.querySelectorAll("[data-menu-item]");
+    gsap.killTweensOf([panel, items]);
+    if (open) {
+      gsap.fromTo(panel, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "power3.inOut" });
+      gsap.fromTo(
+        items,
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.07, delay: 0.3 },
+      );
+    } else {
+      gsap.to(items, { opacity: 0, duration: 0.2, ease: "power1.in" });
+      gsap.to(panel, {
+        clipPath: "inset(0 0 100% 0)",
+        duration: 0.5,
+        ease: "power3.inOut",
+        delay: 0.1,
+        onComplete: () => setShown(false),
+      });
+    }
+  }, [open, shown]);
 
   return (
     <header
@@ -79,6 +114,7 @@ export default function Navbar() {
             width={1834}
             height={331}
             priority
+            sizes="(min-width: 640px) 222px, 200px"
             className="h-9 w-auto sm:h-10"
           />
         </Link>
@@ -114,18 +150,19 @@ export default function Navbar() {
       {/* Full menu: pages and contact details. */}
       <div
         id="mobile-menu"
-        hidden={!open}
+        ref={panelRef}
+        hidden={!shown}
         data-lenis-prevent
         className="h-[calc(100dvh-4rem)] scrollbar-hide overflow-y-auto overscroll-contain bg-primary"
       >
         <div className={`grid gap-12 py-10 lg:grid-cols-12 lg:gap-16 lg:py-16 ${GUTTER_X}`}>
           <nav aria-label="Site menu" className="lg:col-span-6">
-            <p className="type-overline mb-6 text-white/50">Pages</p>
+            <p data-menu-item className="type-overline mb-6 text-white/50">Pages</p>
             <ul className="flex flex-col">
               {NAV_LINKS.map((link) => {
                 const active = isActive(pathname, link.href);
                 return (
-                  <li key={link.href} className="border-b border-white/10 first:border-t">
+                  <li key={link.href} data-menu-item className="border-b border-white/10 first:border-t">
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
@@ -141,7 +178,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex flex-col gap-10 lg:col-span-5 lg:col-start-8">
-            <div>
+            <div data-menu-item>
               <p className="type-overline mb-6 text-white/50">Get in touch</p>
               <div className="flex flex-col gap-3 text-white/80">
                 <a href={TEL_HREF} className="type-body-lg flex items-center gap-3 hover:text-white">
@@ -164,7 +201,7 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div>
+            <div data-menu-item>
               <p className="type-overline mb-4 text-white/50">Working hours</p>
               <dl className="flex flex-col gap-2">
                 {WORKING_HOURS.map((row) => (
@@ -176,7 +213,7 @@ export default function Navbar() {
               </dl>
             </div>
 
-            <div className="flex flex-col gap-6">
+            <div data-menu-item className="flex flex-col gap-6">
               <SocialIconLinks variant="dark" />
               <Link
                 href={ENQUIRY_HREF}

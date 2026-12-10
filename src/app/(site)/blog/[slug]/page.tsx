@@ -7,6 +7,7 @@ import Reveal from "@/src/components/common/Reveal";
 import TextLink from "@/src/components/common/TextLink";
 import Button from "@/src/components/common/Button";
 import BlogCard from "@/src/components/cards/BlogCard";
+import MediaImage from "@/src/components/common/MediaImage";
 import { getBlogBySlug, getBlogList } from "@/src/service/blogs";
 import { excerpt, isBlankHtml } from "@/src/lib/html";
 import { formatDate } from "@/src/lib/date";
@@ -25,9 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const post = await getBlogBySlug(slug);
   if (!post) return {};
   return pageMetadata({
-    title: post.title,
-    description: post.excerpt || excerpt(post.contentHtml) || `${post.title}, from the Fast Track Metallic blog.`,
+    title: post.metaTitle || post.title,
+    description:
+      post.metaDescription || post.excerpt || excerpt(post.contentHtml) || `${post.title}, from the Fast Track Metallic blog.`,
     path: `/blog/${post.slug}`,
+    exact: Boolean(post.metaTitle && post.metaDescription),
     image: { url: post.image.src, alt: post.image.alt },
   });
 }
@@ -51,29 +54,52 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         eyebrow={[post.tags[0], date, `${post.readMinutes} min read`].filter(Boolean).join(" · ")}
         title={post.title}
         intro={post.excerpt || undefined}
-        image={post.image.src}
+        image="/common/banner-detail.webp"
         breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
       />
 
-      <Section spacing="default" width="narrow">
-        <Reveal className="flex flex-col gap-10">
-          {!isBlankHtml(post.contentHtml) && <article className="blog-content" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />}
+      <Section spacing="default">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="flex flex-col gap-10 lg:col-span-8">
+            <div className="relative aspect-2/1 overflow-hidden bg-surface">
+              <MediaImage src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+            </div>
+            {!isBlankHtml(post.contentHtml) && (
+              <article className="blog-content" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+            )}
+          </Reveal>
 
-          {post.tags.length > 0 && (
-            <ul aria-label="Tags" className="flex flex-wrap gap-2 border-t border-line pt-8">
-              {post.tags.map((tag) => (
-                <li key={tag} className="type-label border border-line px-4 py-2 text-gray">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
+          <Reveal className="lg:col-span-4">
+            <aside className="flex flex-col gap-6 border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-28">
+              <p className="type-overline text-gray">Article details</p>
+              <dl className="flex flex-col">
+                {[
+                  { label: "Published", value: date },
+                  { label: "Reading time", value: `${post.readMinutes} min read` },
+                ]
+                  .filter((f) => f.value)
+                  .map((f) => (
+                    <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-line py-3 first:pt-0">
+                      <dt className="type-body-sm text-gray">{f.label}</dt>
+                      <dd className="type-body-sm text-right text-charcoal">{f.value}</dd>
+                    </div>
+                  ))}
+              </dl>
 
-          <div className="flex flex-col items-start gap-4 border border-line bg-surface p-6 sm:p-8">
-            <p className="type-overline text-gray">Have a project in mind?</p>
-            <Button href={ENQUIRY_HREF}>Send an enquiry</Button>
-          </div>
-        </Reveal>
+              {post.tags.length > 0 && (
+                <ul aria-label="Tags" className="flex flex-wrap gap-2">
+                  {post.tags.map((tag) => (
+                    <li key={tag} className="type-overline border border-line bg-white px-3 py-1.5 text-gray">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <Button href={ENQUIRY_HREF} className="self-start">Send an enquiry</Button>
+            </aside>
+          </Reveal>
+        </div>
       </Section>
 
       <Section spacing="default" className="bg-surface">
@@ -85,7 +111,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                   <ArrowLeft aria-hidden size={14} className="transition-transform group-hover:-translate-x-0.5" />
                   Older
                 </span>
-                <span className="type-h5 group-hover:text-primary/70">{older.title}</span>
+                <span className="type-h5 uppercase tracking-[0.04em]! group-hover:text-primary/70">{older.title}</span>
               </Link>
             ) : <span />}
             {newer ? (
@@ -94,7 +120,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                   Newer
                   <ArrowRight aria-hidden size={14} className="transition-transform group-hover:translate-x-0.5" />
                 </span>
-                <span className="type-h5 group-hover:text-primary/70">{newer.title}</span>
+                <span className="type-h5 uppercase tracking-[0.04em]! group-hover:text-primary/70">{newer.title}</span>
               </Link>
             ) : <span />}
           </nav>

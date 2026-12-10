@@ -1,21 +1,41 @@
 import Image from "next/image";
 import Section from "@/src/components/common/Section";
 import Reveal from "@/src/components/common/Reveal";
+import RollingNumber from "@/src/components/common/RollingNumber";
+import { FOUNDED_YEAR } from "@/src/data/company";
 
 /** About page intro: white band, photo left, text right. */
 export default function AboutIntro() {
   return (
-    <Section className="page-top pb-16 md:pb-20">
-      <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <Reveal className="relative aspect-4/5 overflow-hidden bg-surface lg:col-span-5">
-          <Image
-            src="/about/intro.webp"
-            alt="Fabricator grinding a steel part in the workshop"
-            fill
-            priority
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
-          />
+    <Section className="page-top flex min-h-svh items-center pb-16 md:pb-20 [&>div]:w-full">
+      <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+        {/* Two overlapping photos; the founding year counts up at the corner of the first one. */}
+        <Reveal className="relative w-full pt-16 pb-20 lg:col-span-6 lg:max-w-[calc((100svh-23rem)/0.78)]">
+          <div className="relative aspect-square w-[78%] bg-surface">
+            <Image
+              src="/about/intro-1.webp"
+              alt="Stainless steel preparation counter with sink and drawers fabricated by Fasttrack"
+              fill
+              priority
+              sizes="(min-width: 1024px) 38vw, 75vw"
+              className="object-cover"
+            />
+            <div className="absolute top-0 right-0  z-10 translate-x-[38%] translate-y-[-50%] leading-none">
+              <p className="type-display-xl font-sans! font-bold! text-primary">
+                <RollingNumber value={String(FOUNDED_YEAR)} />
+              </p>
+              <p className="type-overline mt-2 text-right text-gray">Start in</p>
+            </div>
+          </div>
+          <div className="absolute right-0 bottom-0 aspect-square w-[66%] overflow-hidden border-8 border-white bg-surface">
+            <Image
+              src="/about/intro-2.webp"
+              alt="Stainless steel commercial kitchen line with extraction hood"
+              fill
+              sizes="(min-width: 1024px) 32vw, 65vw"
+              className="object-cover"
+            />
+          </div>
         </Reveal>
 
         <Reveal className="flex flex-col lg:col-span-6 lg:col-start-7" childrenMode stagger={0.08}>

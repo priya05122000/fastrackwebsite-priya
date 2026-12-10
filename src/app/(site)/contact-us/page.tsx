@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from "lucide-react";
 import Section from "@/src/components/common/Section";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Reveal from "@/src/components/common/Reveal";
@@ -8,10 +9,11 @@ import { MAILTO_HREF, TEL_HREF } from "@/src/lib/site-links";
 import { pageMetadata } from "@/src/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact Fast Track Metallic | Mumbai",
   description:
-    "Send Fasttrack Metallic a project brief. Call +971 6 535 1536, email info@fasttrackmi.com or visit us at Industrial Area 17, Sharjah, UAE.",
+    "Contact Fast Track Metallic for enquiries about stainless steel products, commercial equipment and sheet metal fabrication in Mumbai.",
   path: "/contact-us",
+  exact: true,
 });
 
 const titleClass = "type-h4 uppercase tracking-[0.04em]!";
@@ -44,17 +46,24 @@ export default async function ContactPage() {
         >
           <li className="flex flex-col gap-2">
             <h2 className={titleClass}>Office</h2>
-            <a href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" className={`${textClass} hover:text-primary`}>
+            <a href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" className={`${textClass} flex items-start gap-3 hover:text-primary`}>
+              <MapPin aria-hidden size={16} className="mt-0.5 shrink-0 text-primary" />
               {CONTACT.address.line}
             </a>
           </li>
           <li className="flex flex-col gap-2">
             <h2 className={titleClass}>Phone</h2>
-            <a href={TEL_HREF} className={`${textClass} hover:text-primary`}>{CONTACT.phone.display}</a>
+            <a href={TEL_HREF} className={`${textClass} flex items-start gap-3 hover:text-primary`}>
+              <Phone aria-hidden size={16} className="mt-0.5 shrink-0 text-primary" />
+              {CONTACT.phone.display}
+            </a>
           </li>
           <li className="flex flex-col gap-2">
             <h2 className={titleClass}>Email</h2>
-            <a href={MAILTO_HREF} className={`${textClass} hover:text-primary`}>{CONTACT.email}</a>
+            <a href={MAILTO_HREF} className={`${textClass} flex items-start gap-3 hover:text-primary`}>
+              <Mail aria-hidden size={16} className="mt-0.5 shrink-0 text-primary" />
+              {CONTACT.email}
+            </a>
           </li>
           <li className="flex flex-col gap-2">
             <h2 className={titleClass}>Hours</h2>
@@ -80,9 +89,15 @@ export default async function ContactPage() {
               Share your requirements with our team and we&apos;ll get back to you to discuss the next
               steps. Include the product, quantities, sizes and site location if you have them.
             </p>
-            <div className="type-body-sm mt-2 flex flex-col gap-1 text-gray">
-              <a href={TEL_HREF} className="hover:text-primary">{CONTACT.phone.display}</a>
-              <a href={MAILTO_HREF} className="hover:text-primary">{CONTACT.email}</a>
+            <div className="type-body-sm mt-2 flex flex-col gap-2 text-gray">
+              <a href={TEL_HREF} className="inline-flex items-center gap-3 hover:text-primary">
+                <Phone aria-hidden size={16} className="shrink-0 text-primary" />
+                {CONTACT.phone.display}
+              </a>
+              <a href={MAILTO_HREF} className="inline-flex items-center gap-3 hover:text-primary">
+                <Mail aria-hidden size={16} className="shrink-0 text-primary" />
+                {CONTACT.email}
+              </a>
             </div>
           </Reveal>
           <Reveal className="border border-line bg-white p-6 sm:p-8 lg:col-span-7">

@@ -89,8 +89,12 @@
 @layer base {
   html {
     scroll-behavior: auto;
-    /* Keep the scrollbar's space when the menu locks scrolling, so the page doesn't jump sideways. */
-    scrollbar-gutter: stable;
+    /* No scrollbar anywhere (the page still scrolls), so nothing shifts when the menu locks scrolling. */
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -228,9 +232,9 @@
 }
 
 @utility page-top {
-  padding-top: calc(var(--spacing) * 40);
+  padding-top: calc(var(--spacing) * 32);
   @variant lg {
-    padding-top: calc(var(--spacing) * 48);
+    padding-top: calc(var(--spacing) * 36);
   }
 }
 
@@ -309,6 +313,20 @@
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* Article text uses the same sizes as the rest of the site's pages (product, project and blog pages). */
+.blog-content {
+  font-size: var(--text-body);
+  line-height: 1.75;
+}
+
+.blog-content h2 {
+  font-size: var(--text-h4);
+}
+
+.blog-content h3 {
+  font-size: var(--text-h5);
 }
 
 .blog-content blockquote {

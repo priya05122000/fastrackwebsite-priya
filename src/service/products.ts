@@ -14,6 +14,8 @@ interface ApiProduct {
   secondary_image_url: string | null;
   category_id: string | null;
   active: boolean | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
 }
 
 interface ApiCategory {
@@ -36,6 +38,8 @@ function toProduct(p: ApiProduct): Product {
     image: picture(p.primary_image_url, p.title),
     secondaryImage: picture(p.secondary_image_url, p.title),
     categoryId: p.category_id ?? undefined,
+    metaTitle: p.meta_title?.trim() ?? "",
+    metaDescription: p.meta_description?.trim() ?? "",
   };
 }
 

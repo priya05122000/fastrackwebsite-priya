@@ -6,10 +6,11 @@ import { getProductCategories, getProducts } from "@/src/service/products";
 import { pageMetadata } from "@/src/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Products",
+  title: "Stainless Steel Products Mumbai | Fast Track Metallic",
   description:
-    "Stainless steel hotel and restaurant furniture, storage shelving, food industry equipment, retail displays and healthcare furniture, fabricated to order in Sharjah, UAE.",
+    "Browse stainless steel products for commercial and industrial use, including display racks, cabinets, sinks, trolleys, drainage channels and kitchen equipment.",
   path: "/products",
+  exact: true,
 });
 
 export default async function ProductsPage() {
@@ -17,8 +18,7 @@ export default async function ProductsPage() {
 
   return (
     <>
-      {/* Intro */}
-      <Section className="page-top pb-12 lg:pb-16">
+      <Section className="page-top pb-16 md:pb-20">
         <Reveal className="flex flex-col gap-4" childrenMode stagger={0.08}>
           <Eyebrow>What we offer</Eyebrow>
           <h1 className="type-display-md uppercase tracking-[0.04em]!">Our products</h1>
@@ -27,18 +27,8 @@ export default async function ProductsPage() {
             where hygiene is paramount.
           </p>
         </Reveal>
-      </Section>
-
-      {/* Ranges */}
-      <Section className="pb-16 md:pb-20">
-        <div className="border-t border-line pt-12 lg:pt-16">
-          <Reveal className="flex flex-col gap-4" childrenMode stagger={0.08}>
-            <Eyebrow>Product ranges</Eyebrow>
-            <h2 className="type-display-sm uppercase tracking-[0.04em]!">Browse our ranges</h2>
-          </Reveal>
-          <div className="mt-10 lg:mt-12">
-            <ProductGrid products={products} categories={categories} />
-          </div>
+        <div className="mt-10 lg:mt-12">
+          <ProductGrid products={products} categories={categories} />
         </div>
       </Section>
     </>

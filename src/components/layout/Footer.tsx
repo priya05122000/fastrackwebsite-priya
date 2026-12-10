@@ -1,8 +1,9 @@
 import Image from "next/image";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import Section from "@/src/components/common/Section";
 import SocialIconLinks from "@/src/components/common/SocialIconLinks";
-import { CONTACT, SITE_NAME } from "@/src/data/site";
+import { CONTACT, SITE_NAME, WORKING_HOURS } from "@/src/data/site";
 import { getProducts } from "@/src/service/products";
 import { LEGAL_LINKS, MAILTO_HREF, NAV_LINKS, TEL_HREF } from "@/src/lib/site-links";
 
@@ -25,7 +26,8 @@ export default async function Footer() {
       <Section width="full" paddingX="gutter" className="pt-16 pb-8 lg:pt-20">
         {/* Columns */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          <div className="flex flex-col gap-6 lg:justify-center">
+          <div className="flex flex-col gap-6 ">
+            <Image src="/logo/fasttrack-icon.png" alt="" aria-hidden width={511} height={331} sizes="62px" className="h-10 w-auto self-start" />
             <p className="type-body-sm max-w-xs text-white/80">
               Precision sheet metal and stainless steel fabrication, built to ISO standards in
               Sharjah, UAE.
@@ -51,14 +53,38 @@ export default async function Footer() {
 
           <Column title="Contact">
             <li>
-              <a href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {CONTACT.address.poBox}, {CONTACT.address.area}
-                <br />
-                {CONTACT.address.city}, UAE
+              <a href={CONTACT.mapUrl} target="_blank" rel="noopener noreferrer" className={`${linkClass} flex items-start gap-3`}>
+                <MapPin aria-hidden size={16} className="mt-0.5 shrink-0" />
+                <span>
+                  {CONTACT.address.poBox}, {CONTACT.address.area}
+                  <br />
+                  {CONTACT.address.city}, UAE
+                </span>
               </a>
             </li>
-            <li><a href={TEL_HREF} className={linkClass}>{CONTACT.phone.display}</a></li>
-            <li><a href={MAILTO_HREF} className={linkClass}>{CONTACT.email}</a></li>
+            <li>
+              <a href={TEL_HREF} className={`${linkClass} flex items-center gap-3`}>
+                <Phone aria-hidden size={16} className="shrink-0" />
+                {CONTACT.phone.display}
+              </a>
+            </li>
+            <li>
+              <a href={MAILTO_HREF} className={`${linkClass} flex items-center gap-3`}>
+                <Mail aria-hidden size={16} className="shrink-0" />
+                {CONTACT.email}
+              </a>
+            </li>
+            <li className="type-body-sm flex items-start gap-3 text-white/80">
+              <Clock aria-hidden size={16} className="mt-0.5 shrink-0" />
+              <dl className="flex flex-col">
+                {WORKING_HOURS.map((row) => (
+                  <div key={row.days} className="flex flex-wrap gap-x-2">
+                    <dt>{row.days}:</dt>
+                    <dd className="text-white">{row.hours}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
           </Column>
         </div>
 
@@ -70,6 +96,7 @@ export default async function Footer() {
               alt={SITE_NAME}
               width={1834}
               height={331}
+              sizes="(min-width: 1024px) 444px, (min-width: 640px) 355px, 266px"
               className="h-12 w-auto sm:h-16 lg:h-20"
             />
           </Link>

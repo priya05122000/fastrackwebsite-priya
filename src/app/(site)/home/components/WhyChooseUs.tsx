@@ -16,6 +16,7 @@ export default function WhyChooseUs() {
             aria-hidden
             width={560}
             height={331}
+            sizes="96px"
             className="h-auto w-24 opacity-30 brightness-0 invert"
           />
         </Reveal>
@@ -46,8 +47,8 @@ export default function WhyChooseUs() {
         <Reveal className="relative mx-auto w-full max-w-md lg:col-span-5">
           <div className="relative aspect-4/5 overflow-hidden">
             <Image
-              src="/home/why-choose-us.webp"
-              alt="Sparks from precision cutting of stainless steel"
+              src="/home/why-choose-us-real.webp"
+              alt="Stainless steel seafood display counter fabricated by Fasttrack"
               fill
               sizes="(min-width: 1024px) 35vw, 90vw"
               className="object-cover"

@@ -1,5 +1,4 @@
 "use client";
-
 import type { ReactNode } from "react";
 import { useFadeIn, type FadeVariant } from "@/src/lib/gsap/useFadeIn";
 
@@ -14,6 +13,7 @@ interface RevealProps {
   variant?: FadeVariant;
   as?: "div" | "ul" | "ol";
 }
+
 
 /**
  * Lets server components opt into the GSAP scroll fade-in (useFadeIn) without

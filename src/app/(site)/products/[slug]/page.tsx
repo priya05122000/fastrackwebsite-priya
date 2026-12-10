@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TextLink from "@/src/components/common/TextLink";
 import { notFound } from "next/navigation";
 import CommonBanner from "@/src/components/common/CommonBanner";
 import Section from "@/src/components/common/Section";
@@ -24,10 +24,14 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const product = await getProductBySlug(slug);
   if (!product) return {};
   return pageMetadata({
-    title: product.title,
+    title: product.metaTitle || product.title,
     description:
-      product.summary || excerpt(product.descriptionHtml) || `${product.title}, fabricated to order by Fasttrack Metallic in Sharjah, UAE.`,
+      product.metaDescription ||
+      product.summary ||
+      excerpt(product.descriptionHtml) ||
+      `${product.title}, fabricated to order by Fasttrack Metallic in Sharjah, UAE.`,
     path: `/products/${product.slug}`,
+    exact: Boolean(product.metaTitle && product.metaDescription),
     image: product.image ? { url: product.image.src, alt: product.image.alt } : undefined,
   });
 }
@@ -36,7 +40,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const { slug } = await params;
   const [product, { data: all }] = await Promise.all([getProductBySlug(slug), getProducts()]);
   if (!product) notFound();
-
   const index = all.findIndex((p) => p.slug === product.slug);
   const others = all.filter((p) => p.slug !== product.slug).slice(0, 3);
   const hasDescription = !isBlankHtml(product.descriptionHtml);
@@ -47,7 +50,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         eyebrow={`Product range ${String(index + 1).padStart(2, "0")}`}
         title={product.title}
         intro={product.summary || undefined}
-        image={product.image?.src}
+        image="/common/banner-detail.webp"
         breadcrumbs={[{ label: "Products", href: "/products" }, { label: product.title }]}
       />
 
@@ -64,7 +67,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             )}
           </Reveal>
 
-          <Reveal className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
+          <Reveal className="flex flex-col gap-6">
             {product.image && (
               <div className="relative aspect-4/3 overflow-hidden bg-catalogue clip-corner">
                 <div className="absolute inset-6">
@@ -77,25 +80,27 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               <p className="type-body-sm text-white/70">
                 Share your layout, drawings or measurements and we&apos;ll come back with options and a quote.
               </p>
-              <Button href={`${ENQUIRY_HREF.split("#")[0]}?product=${product.slug}#enquiry`} variant="light">Request a quote</Button>
+              <Button href={`${ENQUIRY_HREF.split("#")[0]}?product=${product.slug}#enquiry`} variant="light" className="self-start">Request a quote</Button>
             </div>
           </Reveal>
         </div>
       </Section>
 
-      <div className="bg-surface section-y">
-        <Section>
-          <div className="mb-12 flex items-end justify-between gap-6">
+      {others.length > 0 && (
+        <Section spacing="default" className="bg-surface">
+          <div className="mb-10 flex items-end justify-between gap-6">
             <h2 className="type-display-sm uppercase tracking-[0.04em]!">Other product ranges</h2>
-            <Link href="/products" className="type-label text-accent hover:underline underline-offset-4">All products</Link>
+            <TextLink href="/products" className="shrink-0">All products</TextLink>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
-              <ProductCard key={p.slug} product={p} index={all.indexOf(p)} />
+              <li key={p.slug}>
+                <ProductCard product={p} index={all.indexOf(p)} />
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
-      </div>
+      )}
 
     </>
   );

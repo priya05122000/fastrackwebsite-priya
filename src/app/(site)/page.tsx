@@ -14,9 +14,9 @@ import { getBlogList } from "@/src/service/blogs";
 import { getTestimonials } from "@/src/service/testimonials";
 import { baseOpenGraph } from "@/src/lib/seo";
 
-const TITLE = "Stainless Steel Fabrication Mumbai | Fast Track Metallic";
+const TITLE = "Precision Sheet Metal Fabrication Mumbai | Fast Track Metallic";
 const DESCRIPTION =
-  "Fast Track Metallic offers stainless steel fabrication, sheet metal solutions, commercial kitchen equipment and stainless steel furniture for Mumbai businesses.";
+  "Fast Track Metallic provides precision sheet metal fabrication, stainless steel products, commercial furniture and equipment for businesses in Mumbai.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

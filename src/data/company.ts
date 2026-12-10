@@ -43,6 +43,9 @@ export const MISSION =
 export const MISSION_DETAIL =
   "We aim to achieve this through skilled fabrication, suitable materials and consistent quality standards.";
 
+/** Year the company started (shown on the About us page). */
+export const FOUNDED_YEAR = 2011;
+
 /** Company figures (home banner and About us). */
 export const STATS = [
   { label: "Team members", value: "30+" },

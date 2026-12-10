@@ -16,6 +16,8 @@ interface ApiProject {
   projectImagePath: string | null;
   status: boolean | null;
   display_order: number | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
 }
 
 interface ApiCategory {
@@ -55,6 +57,8 @@ export async function getProjects(): Promise<ApiListResponse<Project>> {
         descriptionHtml: cleanHtml(p.longDescription),
         image: p.projectImagePath ? { src: mediaUrl(p.projectImagePath), alt: title } : undefined,
         location: p.location?.trim() || undefined,
+        metaTitle: p.meta_title?.trim() ?? "",
+        metaDescription: p.meta_description?.trim() ?? "",
       };
     });
   return { success: true, data: projects };

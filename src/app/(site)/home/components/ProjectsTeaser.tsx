@@ -9,12 +9,15 @@ import type { Project } from "@/src/types";
 
 /** Project categories from the admin panel, each pictured by its first project (max 4). */
 function groupByCategory(projects: Project[]) {
-  const groups = new Map<string, { title: string; image?: Project["image"] }>();
+  const groups = new Map<string, { title: string; note: string; image?: Project["image"] }>();
   for (const p of projects) {
     if (!p.category) continue;
     const g = groups.get(p.category);
-    if (!g) groups.set(p.category, { title: p.category, image: p.image });
-    else if (!g.image && p.image) g.image = p.image;
+    if (!g) groups.set(p.category, { title: p.category, note: p.summary, image: p.image });
+    else {
+      if (!g.image && p.image) g.image = p.image;
+      if (!g.note && p.summary) g.note = p.summary;
+    }
   }
   return [...groups.values()].slice(0, 4);
 }
@@ -47,7 +50,7 @@ export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
           <li key={group.title} className="border-b border-line">
             <Link
               href={PROJECTS_HREF}
-              className="group grid grid-cols-[96px_1fr_auto] items-center gap-x-5 py-5 md:grid-cols-[160px_40px_1fr_auto] md:gap-x-8 md:py-6"
+              className="group grid grid-cols-[96px_1fr_auto] items-center gap-x-5 py-5 md:grid-cols-[160px_40px_minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-x-8 md:py-6"
             >
               <div className="relative aspect-16/10 overflow-hidden bg-surface">
                 {group.image && (
@@ -64,6 +67,7 @@ export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="type-h5 uppercase tracking-[0.04em]!">{group.title}</h3>
+              <p className="type-body-sm hidden line-clamp-2 text-gray md:block">{group.note}</p>
               <span
                 aria-hidden
                 className="grid size-9 place-items-center rounded-full border border-line text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white"
