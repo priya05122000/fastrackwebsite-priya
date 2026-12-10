@@ -22,7 +22,7 @@ export default function ProductCard({ product, index }: { product: Product; inde
       <p className="type-overline mt-5 text-gray">
         Range {String(index + 1).padStart(2, "0")}
       </p>
-      <h3 className="type-h4 uppercase tracking-[0.04em]! mt-3 transition-opacity group-hover:opacity-70">
+      <h3 className="type-h5 uppercase tracking-[0.04em]! mt-3 transition-opacity group-hover:opacity-70">
         {product.title}
       </h3>
       {product.summary && <p className="type-body-sm mt-3 text-gray">{product.summary}</p>}

@@ -31,7 +31,7 @@ export default function LatestBlogs({ posts }: { posts: BlogPost[] }) {
                 {post.tags[0] && <>{post.tags[0]} · </>}
                 {post.readMinutes} min
               </p>
-              <h3 className="type-h4 -mt-1 transition-opacity group-hover:opacity-70">{post.title}</h3>
+              <h3 className="type-h5 -mt-1 transition-opacity group-hover:opacity-70">{post.title}</h3>
             </Link>
           </li>
         ))}

@@ -21,7 +21,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
         {date && <>{date} · </>}
         {post.readMinutes} min read
       </p>
-      <h3 className="type-h4 -mt-1 transition-opacity group-hover:opacity-70">{post.title}</h3>
+      <h3 className="type-h5 -mt-1 transition-opacity group-hover:opacity-70">{post.title}</h3>
       {post.excerpt && <p className="type-body-sm -mt-1 line-clamp-3 text-gray">{post.excerpt}</p>}
     </Link>
   );
