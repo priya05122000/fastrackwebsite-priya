@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/src/types";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project, showCategory = true }: { project: Project; showCategory?: boolean }) {
   return (
     <Link href={`/projects/${project.slug}`} className="group flex flex-col gap-4">
       <div className="relative aspect-4/3 overflow-hidden bg-surface">
@@ -19,7 +19,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
-          {project.category && <span className="type-overline text-gray">{project.category}</span>}
+          {showCategory && project.category && <span className="type-overline text-gray">{project.category}</span>}
           <h3 className="type-h4 uppercase tracking-[0.04em]!">{project.title}</h3>
         </div>
         <span

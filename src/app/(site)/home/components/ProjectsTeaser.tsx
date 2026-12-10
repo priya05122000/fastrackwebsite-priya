@@ -7,23 +7,24 @@ import TextLink from "@/src/components/common/TextLink";
 import { PROJECTS_HREF } from "@/src/lib/site-links";
 import type { Project } from "@/src/types";
 
-// The three portfolio groups from the client's home page copy. Each is pictured by
-// the first project whose category name matches (categories come from the admin panel).
-const GROUPS: { title: string; match: RegExp }[] = [
-  { title: "Food processing facilities", match: /food/i },
-  { title: "Hotel & restaurant projects", match: /hotel|restaurant/i },
-  { title: "Healthcare & retail projects", match: /health|retail/i },
-];
+/** Project categories from the admin panel, each pictured by its first project (max 4). */
+function groupByCategory(projects: Project[]) {
+  const groups = new Map<string, { title: string; image?: Project["image"] }>();
+  for (const p of projects) {
+    if (!p.category) continue;
+    const g = groups.get(p.category);
+    if (!g) groups.set(p.category, { title: p.category, image: p.image });
+    else if (!g.image && p.image) g.image = p.image;
+  }
+  return [...groups.values()].slice(0, 4);
+}
 
 export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
-  const groups = GROUPS.map((g) => ({
-    ...g,
-    project: projects.find((p) => g.match.test(p.category)),
-  })).filter((g) => g.project);
+  const groups = groupByCategory(projects);
   if (groups.length === 0) return null;
 
   return (
-    <Section spacing="default" className="bg-surface">
+    <Section spacing="default">
       <Reveal
         className="flex flex-col gap-4 border-b border-line pb-8 md:flex-row md:items-end md:justify-between md:gap-10"
         childrenMode
@@ -41,18 +42,18 @@ export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
         </p>
       </Reveal>
 
-      <Reveal as="ul" childrenMode stagger={0.08}>
+      <Reveal as="ul" variant="zoom" childrenMode stagger={0.08}>
         {groups.map((group, i) => (
           <li key={group.title} className="border-b border-line">
             <Link
               href={PROJECTS_HREF}
               className="group grid grid-cols-[96px_1fr_auto] items-center gap-x-5 py-5 md:grid-cols-[160px_40px_1fr_auto] md:gap-x-8 md:py-6"
             >
-              <div className="relative aspect-16/10 overflow-hidden bg-white">
-                {group.project?.image && (
+              <div className="relative aspect-16/10 overflow-hidden bg-surface">
+                {group.image && (
                   <MediaImage
-                    src={group.project.image.src}
-                    alt={group.project.image.alt}
+                    src={group.image.src}
+                    alt={group.image.alt}
                     fill
                     sizes="(min-width: 768px) 160px, 96px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

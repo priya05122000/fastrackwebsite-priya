@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import ProductCard from "@/src/components/cards/ProductCard";
 import Reveal from "@/src/components/common/Reveal";
 import type { Product, ProductCategory } from "@/src/types";
@@ -15,6 +15,14 @@ export default function ProductGrid({ products, categories }: { products: Produc
     () => categories.filter((c) => products.some((p) => p.categoryId === c.id)),
     [categories, products],
   );
+  // Open on a category tab when linked as /products?category=<slug> (e.g. from the About us page).
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("category");
+    const match = slug && categories.find((c) => c.slug === slug);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-off read of the URL after mount
+    if (match) setFilter(match.id);
+  }, [categories]);
+
   const visible = filter === ALL ? products : products.filter((p) => p.categoryId === filter);
   const tabClass = (active: boolean) =>
     `type-label border px-4 py-2 transition-colors ${
@@ -24,7 +32,11 @@ export default function ProductGrid({ products, categories }: { products: Produc
   return (
     <div>
       {tabs.length > 0 && (
-        <div role="tablist" aria-label="Filter products by category" className="flex flex-wrap gap-2">
+        <div
+          role="tablist" aria-label="Filter products by category"
+          // Sticks under the fixed navbar (h-16) while the grid scrolls; one scrollable row on phones.
+          className="scrollbar-hide sticky top-16 z-20 -mx-6 flex gap-2 overflow-x-auto border-b border-line bg-white px-6 pt-3 pb-5 sm:mx-0 sm:flex-wrap sm:px-0 [&>button]:shrink-0"
+        >
           {[{ id: ALL, name: "All" }, ...tabs].map((tab) => (
             <button
               key={tab.id}
@@ -49,7 +61,7 @@ export default function ProductGrid({ products, categories }: { products: Produc
       ) : (
         <Reveal
           key={filter}
-          className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
           childrenMode
           stagger={0.08}
         >

@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <Section spacing="default">
         <div className="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <Reveal className="flex flex-col gap-6" childrenMode stagger={0.08}>
+          <Reveal variant="left" className="flex flex-col gap-6" childrenMode stagger={0.08}>
             <Eyebrow>Overview</Eyebrow>
             {hasDescription ? (
               <div className="blog-content" dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
@@ -64,7 +64,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             )}
           </Reveal>
 
-          <Reveal className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
+          <Reveal variant="right" className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
             {product.image && (
               <div className="relative aspect-4/3 overflow-hidden bg-catalogue clip-corner">
                 <div className="absolute inset-6">

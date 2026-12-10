@@ -5,22 +5,22 @@ import type { Equipment, Leader } from "@/src/types";
 export const EQUIPMENT: Equipment[] = [
   {
     title: "CNC Laser Cutting",
-    description: "Clean, accurate cuts in stainless and mild steel sheet, from one-off parts to production runs.",
+    description: "Cuts stainless steel sheets into specified shapes and dimensions for fabrication and equipment manufacturing.",
     image: { src: "/equipment/cnc-laser-cutting.webp", alt: "CNC laser cutting head cutting a steel sheet" },
   },
   {
     title: "CNC Bending",
-    description: "Repeatable press-brake bends that keep every panel, tray and frame to tolerance.",
+    description: "Forms stainless steel sheets into the required angles and profiles for furniture, kitchen equipment and other fabricated products.",
     image: { src: "/equipment/cnc-bending.webp", alt: "Operator loading a sheet into a CNC press brake" },
   },
   {
     title: "CNC Punching",
-    description: "Fast, precise perforations and cut-outs for shelving, panels and enclosures.",
+    description: "Creates accurately positioned holes and cut-outs in metal sheets to meet component and assembly requirements.",
     image: { src: "/equipment/cnc-punching.webp", alt: "CNC punched pattern in a stainless steel sheet" },
   },
   {
     title: "Laser Welding",
-    description: "Strong, low-distortion welds with smooth seams that are easy to keep hygienic.",
+    description: "Joins stainless steel components using laser welding technology to support precise fabrication and product assembly.",
     image: { src: "/equipment/laser-welding.webp", alt: "Laser welding a stainless steel joint" },
   },
 ];
@@ -34,7 +34,19 @@ export const LEADERS: Leader[] = [
 // never rendered real numbers, so they are left out until the client
 // confirms them.
 export const VISION =
-  "We aim to lead the industry with innovative stainless steel solutions that prioritise quality, customer satisfaction and sustainability. Integrating environmentally responsible practices into our operations, we envision a future where our stainless steel solutions meet the highest standards while contributing to a healthier planet for generations to come.";
+  "To be a trusted stainless steel fabrication and equipment manufacturer in the UAE, recognised for product quality, practical engineering and dependable service to businesses across different industries.";
 
 export const MISSION =
-  "Our mission is to deliver superior stainless steel solutions, meeting the highest standards of hygiene.";
+  "To manufacture functional and durable stainless steel products that meet the operational and hygiene requirements of our customers.";
+
+/** Second sentence of the mission, shown under it. */
+export const MISSION_DETAIL =
+  "We aim to achieve this through skilled fabrication, suitable materials and consistent quality standards.";
+
+/** Company figures (home banner and About us). */
+export const STATS = [
+  { label: "Team members", value: "30+" },
+  { label: "Projects completed", value: "1,015+" },
+  { label: "Years of experience", value: "13+" },
+  { label: "Clients", value: "170+" },
+];

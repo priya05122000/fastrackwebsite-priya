@@ -3,8 +3,7 @@ import Link from "next/link";
 import Section from "@/src/components/common/Section";
 import SocialIconLinks from "@/src/components/common/SocialIconLinks";
 import { CONTACT, SITE_NAME } from "@/src/data/site";
-import { getProducts } from "@/src/service/products";
-import { LEGAL_LINKS, MAILTO_HREF, NAV_LINKS, TEL_HREF } from "@/src/lib/site-links";
+import { ENQUIRY_HREF, LEGAL_LINKS, MAILTO_HREF, TEL_HREF } from "@/src/lib/site-links";
 
 const linkClass = "type-body-sm text-white/80 transition-colors hover:text-white";
 
@@ -17,9 +16,22 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   );
 }
 
-export default async function Footer() {
-  // The footer lists the first few products; the full list is on /products.
-  const products = (await getProducts().catch(() => ({ data: [] }))).data.slice(0, 6);
+const PRODUCT_LINKS = [
+  { label: "Hotel & Restaurant Furniture", href: "/products" },
+  { label: "Stainless Steel Storage Shelving", href: "/products" },
+  { label: "Food Industry Equipment", href: "/products" },
+  { label: "Retail Furniture & Displays", href: "/products" },
+  { label: "Healthcare Furniture", href: "/products" },
+  { label: "Custom Metal Fabrication", href: ENQUIRY_HREF },
+];
+
+const COMPANY_LINKS = [
+  { label: "About Us", href: "/about-us" },
+  { label: "Industry Insights", href: "/blog" },
+  { label: "Contact", href: "/contact-us" },
+];
+
+export default function Footer() {
   return (
     <footer id="footer" className="bg-primary-dark text-white">
       <Section width="full" paddingX="gutter" className="pt-16 pb-8 lg:pt-20">
@@ -27,22 +39,21 @@ export default async function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="flex flex-col gap-6 lg:justify-center">
             <p className="type-body-sm max-w-xs text-white/80">
-              Precision sheet metal and stainless steel fabrication, built to ISO standards in
-              Sharjah, UAE.
+              Stainless steel furniture, commercial equipment and sheet metal fabrication solutions.
             </p>
             <SocialIconLinks variant="dark" />
           </div>
 
           <Column title="Products">
-            {products.map((product) => (
-              <li key={product.slug}>
-                <Link href={`/products/${product.slug}`} className={linkClass}>{product.title}</Link>
+            {PRODUCT_LINKS.map((link) => (
+              <li key={link.label}>
+                <Link href={link.href} className={linkClass}>{link.label}</Link>
               </li>
             ))}
           </Column>
 
           <Column title="Company">
-            {NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
+            {COMPANY_LINKS.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className={linkClass}>{link.label}</Link>
               </li>

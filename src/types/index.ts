@@ -97,6 +97,12 @@ export interface Testimonial {
   quote: string;
   /** Person and/or company, e.g. "Operations Manager, Spinneys". */
   author?: string;
-  /** Optional extra line, e.g. the year or project. */
+  /** Optional extra line: designation, organization, location. */
   meta?: string;
+  /** Reviewer photo, if uploaded. */
+  photo?: string;
+  /** Star rating 1–5, if given. */
+  rating?: number;
+  /** Where the review was posted, e.g. "Google". */
+  platform?: string;
 }

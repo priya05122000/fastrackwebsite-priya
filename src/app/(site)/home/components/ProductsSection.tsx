@@ -83,7 +83,7 @@ function ProductsCarousel({ products }: { products: Product[] }) {
   const items = Array.from({ length: COPIES }, (_, copy) => products.map((p, i) => ({ p, i, copy }))).flat();
 
   return (
-    <Section spacing="default" className="bg-surface">
+    <Section spacing="default">
       <div onMouseEnter={pause} onMouseLeave={resume} onFocus={pause} onBlur={resume} onTouchStart={pause} onTouchEnd={resume}>
         <Reveal
           className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10"

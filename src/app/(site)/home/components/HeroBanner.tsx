@@ -7,6 +7,8 @@ import { useIsomorphicLayoutEffect } from "@/src/hooks/useIsomorphicLayoutEffect
 import { applyLinesSlideUp } from "@/src/lib/gsap/useSplitSlideUp";
 import { prefersReducedMotion } from "@/src/lib/gsap/config";
 import { GUTTER_X } from "@/src/lib/layout";
+import CountUp from "@/src/components/common/CountUp";
+import { STATS } from "@/src/data/company";
 
 const LINES = [
   "Precision Sheet Metal",
@@ -15,12 +17,6 @@ const LINES = [
 ];
 
 // Figures supplied by the client.
-const STATS = [
-  { label: "Team members", value: "30+" },
-  { label: "Projects completed", value: "1,015+" },
-  { label: "Years of experience", value: "13+" },
-  { label: "Clients", value: "170+" },
-];
 
 export default function HeroBanner() {
   const rootRef = useRef<HTMLElement>(null);
@@ -92,7 +88,7 @@ export default function HeroBanner() {
           <p className="type-overline text-gray">Fast Track Metallic</p>
         </div>
 
-        <h1 className="type-display-lg uppercase tracking-[0.04em]! mt-4 lg:mt-5">
+        <h1 className="type-display-md uppercase tracking-[0.04em]! mt-4 lg:mt-5">
           {LINES.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <span
@@ -119,7 +115,7 @@ export default function HeroBanner() {
                 <dt className="type-overline order-2 text-gray">
                   {stat.label}
                 </dt>
-                <dd className="type-display-sm order-1">{stat.value}</dd>
+                <dd className="type-display-sm order-1"><CountUp value={stat.value} /></dd>
               </div>
             ))}
           </dl>

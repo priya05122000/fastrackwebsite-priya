@@ -22,7 +22,7 @@ export default async function ProductsPage() {
         <Reveal className="flex flex-col gap-4" childrenMode stagger={0.08}>
           <Eyebrow>What we offer</Eyebrow>
           <h1 className="type-display-md uppercase tracking-[0.04em]!">Our products</h1>
-          <p className="type-body max-w-xl text-gray">
+          <p className="type-body mt-2 max-w-xl text-gray">
             High-quality stainless steel furniture and equipment, made to measure for environments
             where hygiene is paramount.
           </p>

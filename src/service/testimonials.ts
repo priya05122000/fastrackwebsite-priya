@@ -1,5 +1,5 @@
 import type { ApiListResponse, Testimonial } from "@/src/types";
-import { apiFetch } from "@/src/lib/api";
+import { apiFetch, mediaUrl } from "@/src/lib/api";
 import { CACHE_TAGS } from "@/src/lib/cache-tags";
 import { htmlToText } from "@/src/lib/html";
 
@@ -8,6 +8,10 @@ interface ApiTestimonial {
   name: string;
   designation: string | null;
   organization: string | null;
+  location: string | null;
+  platform: string | null;
+  photo_url: string | null;
+  rating: number | null;
   message: string;
   status: boolean;
 }
@@ -26,7 +30,10 @@ export async function getTestimonials(): Promise<ApiListResponse<Testimonial>> {
     .map((t) => ({
       quote: t.message,
       author: t.name,
-      meta: [t.designation, t.organization].filter(Boolean).join(", ") || undefined,
+      meta: [t.designation, t.organization, t.location].filter(Boolean).join(", ") || undefined,
+      photo: t.photo_url ? mediaUrl(t.photo_url) : undefined,
+      rating: t.rating && t.rating >= 1 && t.rating <= 5 ? Math.round(t.rating) : undefined,
+      platform: t.platform?.trim() || undefined,
     }));
   return { success: true, data: reviews };
 }

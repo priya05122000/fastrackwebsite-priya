@@ -6,7 +6,21 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "./config";
 
+export type FadeVariant = "up" | "left" | "right" | "zoom";
+
+/** Starting state for each entrance style; everything animates to its natural position. */
+export function fadeFrom(variant: FadeVariant, y: number, opacity: number): gsap.TweenVars {
+  switch (variant) {
+    case "left": return { opacity, x: -48, y: 0 };
+    case "right": return { opacity, x: 48, y: 0 };
+    case "zoom": return { opacity, scale: 0.92, y: 0 };
+    default: return { opacity, y };
+  }
+}
+
 export interface FadeInOptions {
+  /** Entrance style. Default: "up" */
+  variant?: FadeVariant;
   /** y offset to animate from (px). Default: 30 */
   y?: number;
   /** opacity start. Default: 0 */
@@ -21,7 +35,7 @@ export interface FadeInOptions {
   start?: string;
   /** animate children instead of the container itself */
   children?: boolean;
-  /** only play once, never reverse. Default: true */
+  /** true = play once. false (default) = replay each time it scrolls into view. */
   once?: boolean;
 }
 
@@ -34,6 +48,7 @@ export function useFadeIn<T extends HTMLElement>(
 ): React.RefObject<T | null> {
   const ref = useRef<T>(null);
   const {
+    variant = "up",
     y = 30,
     opacity = 0,
     duration = 0.8,
@@ -41,7 +56,7 @@ export function useFadeIn<T extends HTMLElement>(
     stagger = 0,
     start = "top 85%",
     children = false,
-    once = true,
+    once = false,
   } = options;
 
   useIsomorphicLayoutEffect(() => {
@@ -56,10 +71,12 @@ export function useFadeIn<T extends HTMLElement>(
     const ctx = gsap.context(() => {
       gsap.fromTo(
         targets,
-        { opacity, y },
+        fadeFrom(variant, y, opacity),
         {
           opacity: 1,
+          x: 0,
           y: 0,
+          scale: 1,
           duration,
           ease,
           stagger,
@@ -68,7 +85,7 @@ export function useFadeIn<T extends HTMLElement>(
             start,
             toggleActions: once
               ? "play none none none"
-              : "play reverse play reverse",
+              : "play reset play reset",
           },
         }
       );
@@ -98,7 +115,7 @@ export function applyFadeIn(
     ease = "power3.out",
     stagger = 0,
     start = "top 85%",
-    once = true,
+    once = false,
   } = options;
 
   if (prefersReducedMotion()) return;
@@ -115,7 +132,7 @@ export function applyFadeIn(
       scrollTrigger: {
         trigger,
         start,
-        toggleActions: once ? "play none none none" : "play reverse play reverse",
+        toggleActions: once ? "play none none none" : "play reset play reset",
       },
     }
   );

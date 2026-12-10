@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useFadeIn } from "@/src/lib/gsap/useFadeIn";
+import { useFadeIn, type FadeVariant } from "@/src/lib/gsap/useFadeIn";
 
 interface RevealProps {
   children: ReactNode;
@@ -10,6 +10,8 @@ interface RevealProps {
   childrenMode?: boolean;
   stagger?: number;
   y?: number;
+  /** Entrance style: rise (default), slide from the left/right, or zoom in. */
+  variant?: FadeVariant;
   as?: "div" | "ul" | "ol";
 }
 
@@ -23,9 +25,10 @@ export default function Reveal({
   childrenMode = false,
   stagger = 0.1,
   y = 28,
+  variant = "up",
   as = "div",
 }: RevealProps) {
-  const ref = useFadeIn<HTMLDivElement>({ children: childrenMode, stagger, y });
+  const ref = useFadeIn<HTMLDivElement>({ children: childrenMode, stagger, y, variant });
   const Tag = as;
   return (
     <Tag ref={ref as React.Ref<never>} className={className}>

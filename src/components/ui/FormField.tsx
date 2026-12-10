@@ -1,4 +1,8 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { InputHTMLAttributes, KeyboardEvent, ReactNode, TextareaHTMLAttributes } from "react";
+import { Check, ChevronDown } from "lucide-react";
 
 interface FieldShellProps {
   id: string;
@@ -64,34 +68,115 @@ export function TextAreaField({ id, label, error, className, required, ...rest }
   );
 }
 
-export function SelectField({
-  id,
-  label,
-  error,
-  className,
-  required,
-  options,
-  placeholder,
-  ...rest
-}: Common & SelectHTMLAttributes<HTMLSelectElement> & { options: { value: string; label: string }[]; placeholder?: string }) {
+interface SelectFieldProps extends Common {
+  options: { value: string; label: string }[];
+  placeholder?: string;
+  required?: boolean;
+  value: string;
+  onChange: (value: string) => void;
+}
+
+/** Themed dropdown (a native <select> list can't be styled). Keyboard: arrows, Home/End, Enter, Esc. */
+export function SelectField({ id, label, error, className, required, options, placeholder = "Select", value, onChange }: SelectFieldProps) {
+  const [open, setOpen] = useState(false);
+  const [highlight, setHighlight] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const selected = options.find((o) => o.value === value);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (open) listRef.current?.children[highlight]?.scrollIntoView({ block: "nearest" });
+  }, [open, highlight]);
+
+  const openList = () => {
+    setHighlight(Math.max(0, options.findIndex((o) => o.value === value)));
+    setOpen(true);
+  };
+  const choose = (i: number) => {
+    onChange(options[i].value);
+    setOpen(false);
+  };
+
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "Escape") return setOpen(false);
+    if (!open) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        openList();
+      }
+      return;
+    }
+    if (e.key === "ArrowDown") { e.preventDefault(); setHighlight((h) => Math.min(h + 1, options.length - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setHighlight((h) => Math.max(h - 1, 0)); }
+    else if (e.key === "Home") { e.preventDefault(); setHighlight(0); }
+    else if (e.key === "End") { e.preventDefault(); setHighlight(options.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(highlight); }
+    else if (e.key === "Tab") setOpen(false);
+  };
+
   return (
     <FieldShell id={id} label={label} required={required} error={error} className={className}>
-      <select
-        id={id}
-        name={id}
-        required={required}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-error` : undefined}
-        className={`${control} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%230a1628%22 stroke-width=%222%22 viewBox=%220 0 24 24%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-position-[right_0_center] bg-no-repeat pr-8`}
-        {...rest}
-      >
-        {placeholder && <option value="">{placeholder}</option>}
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
+      <div ref={rootRef} className="relative">
+        <button
+          id={id}
+          type="button"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-required={required}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-error` : undefined}
+          onClick={() => (open ? setOpen(false) : openList())}
+          onKeyDown={onKeyDown}
+          className={`${control} flex cursor-pointer items-center justify-between gap-3 text-left`}
+        >
+          <span className={selected ? "" : "text-steel"}>{selected ? selected.label : placeholder}</span>
+          <ChevronDown size={16} aria-hidden className={`shrink-0 text-primary transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
+        <input type="hidden" name={id} value={value} />
+
+        {open && (
+          <ul
+            ref={listRef}
+            id={`${id}-list`}
+            role="listbox"
+            data-lenis-prevent
+            aria-label={label}
+            className="mt-1 max-h-56 overflow-y-auto overscroll-contain border border-line bg-white py-1"
+          >
+            {options.map((o, i) => {
+              const active = i === highlight;
+              const isSelected = o.value === value;
+              return (
+                <li
+                  key={o.value}
+                  role="option"
+                  aria-selected={isSelected}
+                  onMouseEnter={() => setHighlight(i)}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => choose(i)}
+                  className={`type-body-sm flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 transition-colors ${
+                    active ? "bg-primary text-white" : isSelected ? "text-primary" : "text-gray"
+                  }`}
+                >
+                  {o.label}
+                  {isSelected && <Check size={14} aria-hidden className="shrink-0" />}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
     </FieldShell>
   );
 }

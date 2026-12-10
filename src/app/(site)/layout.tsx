@@ -10,7 +10,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <LenisProvider>
       <JsonLd />
       <Navbar />
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="overflow-x-clip">{children}</main>
       <Footer />
       <FloatingActionButtons />
     </LenisProvider>

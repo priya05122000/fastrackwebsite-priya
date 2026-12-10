@@ -7,9 +7,9 @@ export default function EquipmentSection() {
   return (
     <Section spacing="default">
       <div>
-        <Eyebrow>Our equipment</Eyebrow>
-        <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">How we build</h2>
-        <Reveal as="ol" className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" childrenMode stagger={0.08}>
+        <Eyebrow>Our capabilities</Eyebrow>
+        <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">Metal fabrication processes</h2>
+        <Reveal as="ol" variant="zoom" className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" childrenMode stagger={0.08}>
           {EQUIPMENT.map((item, i) => (
             <li key={item.title} className="flex flex-col gap-2 border-t border-line pt-5">
               <span className="type-overline text-gray">{String(i + 1).padStart(2, "0")}</span>
