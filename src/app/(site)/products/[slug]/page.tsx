@@ -36,7 +36,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const { slug } = await params;
   const [product, { data: all }] = await Promise.all([getProductBySlug(slug), getProducts()]);
   if (!product) notFound();
-
   const index = all.findIndex((p) => p.slug === product.slug);
   const others = all.filter((p) => p.slug !== product.slug).slice(0, 3);
   const hasDescription = !isBlankHtml(product.descriptionHtml);

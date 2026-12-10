@@ -16,7 +16,9 @@ export const NAV_LINKS: NavLink[] = [
   { label: "About Us", href: "/about-us" },
   { label: "Products", href: "/products" },
   { label: "Projects", href: PROJECTS_HREF },
-  { label: "Contact", href: "/contact-us" },
+  {label:"Blog", href:"/blog"},
+  { label: "Contact", href: "/contact-us" }
+  
 ];
 
 export const LEGAL_LINKS: NavLink[] = [
