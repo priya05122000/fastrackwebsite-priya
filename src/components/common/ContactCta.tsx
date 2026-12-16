@@ -1,5 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import Section from "./Section";
+import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "./Eyebrow";
 import Reveal from "./Reveal";
 import EnquiryForm from "./EnquiryForm";
@@ -21,6 +22,7 @@ export default async function ContactCta({
 
   return (
     <Section spacing="default" className="bg-surface">
+      <SectionDecor side="right" />
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
         <Reveal className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
           <Eyebrow>Quick support</Eyebrow>

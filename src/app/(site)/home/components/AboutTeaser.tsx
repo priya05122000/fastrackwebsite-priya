@@ -1,5 +1,6 @@
 import { audiowide } from "@/src/lib/font";
 import Section from "@/src/components/common/Section";
+import SectionDecor from "@/src/components/common/SectionDecor";
 import Reveal from "@/src/components/common/Reveal";
 
 const SECTORS = [
@@ -16,6 +17,7 @@ export default function AboutTeaser() {
   return (
     <div className="overflow-hidden bg-surface text-primary">
       <Section spacing="default">
+        <SectionDecor side="left" />
         <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-16">
           <Reveal
             className="flex flex-col gap-2 lg:col-span-4"

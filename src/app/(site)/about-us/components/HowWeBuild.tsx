@@ -15,15 +15,21 @@ export default function HowWeBuild() {
       <div>
         <Eyebrow>Our process</Eyebrow>
         <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">How we build</h2>
-        <Reveal as="ol" className="mt-10" childrenMode stagger={0.08}>
+        <Reveal as="ol" className="mt-14 grid gap-6 md:grid-cols-2" childrenMode stagger={0.08}>
           {STEPS.map((item, i) => (
             <li
               key={item.title}
-              className="grid grid-cols-[3.5rem_1fr] gap-x-4 gap-y-2 border-b border-line py-6 last:border-b-0 md:grid-cols-[8rem_1fr_1.15fr] md:items-center md:gap-8"
+              className="group flex gap-6 border-t-2 border-primary bg-surface p-8 transition-colors duration-300 hover:bg-primary hover:text-white lg:gap-8 lg:p-10"
             >
-              <span className="type-h4 text-gray">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="type-h4 capitalize tracking-[0.07em]!">{item.title}</h3>
-              <p className="type-body-sm text-gray col-start-2 md:col-start-auto">{item.description}</p>
+              <span className="type-display-md shrink-0 tabular-nums leading-none text-primary/30 transition-colors duration-300 group-hover:text-white/50">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="flex flex-col gap-3">
+                <h3 className="type-h3 capitalize tracking-[0.07em]! transition-colors duration-300 group-hover:text-white">{item.title}</h3>
+                <p className="type-body text-gray transition-colors duration-300 group-hover:text-white/80">
+                  {item.description}
+                </p>
+              </div>
             </li>
           ))}
         </Reveal>

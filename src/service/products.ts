@@ -12,6 +12,7 @@ interface ApiProduct {
   description: string | null;
   primary_image_url: string | null;
   secondary_image_url: string | null;
+  faqs?: { question?: string; answer?: string }[] | null;
   category_id: string | null;
   active: boolean | null;
   meta_title?: string | null;
@@ -37,6 +38,9 @@ function toProduct(p: ApiProduct): Product {
     descriptionHtml: cleanHtml(p.description),
     image: picture(p.primary_image_url, p.title),
     secondaryImage: picture(p.secondary_image_url, p.title),
+    faqs: (p.faqs ?? [])
+      .map((f) => ({ question: f.question?.trim() ?? "", answer: f.answer?.trim() ?? "" }))
+      .filter((f) => f.question && f.answer),
     categoryId: p.category_id ?? undefined,
     metaTitle: p.meta_title?.trim() ?? "",
     metaDescription: p.meta_description?.trim() ?? "",

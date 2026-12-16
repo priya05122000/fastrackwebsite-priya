@@ -35,6 +35,8 @@ export interface Product {
   image?: ImageAsset;
   /** Second picture, if one has been uploaded. */
   secondaryImage?: ImageAsset;
+  /** Questions and answers from the admin panel's FAQ field (may be empty). */
+  faqs: { question: string; answer: string }[];
   categoryId?: string;
   /** SEO title set in the admin panel (may be empty: the product title is used). */
   metaTitle: string;

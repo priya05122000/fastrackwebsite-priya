@@ -1,10 +1,10 @@
-import Image from "next/image";
 import MediaImage from "@/src/components/common/MediaImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/src/components/common/Breadcrumbs";
 import Section from "@/src/components/common/Section";
+import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Button from "@/src/components/common/Button";
 import Reveal from "@/src/components/common/Reveal";
@@ -61,31 +61,12 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <>
-      {/* Full-width picture with the title over it, then a facts strip and the story. */}
-      <section className="relative isolate flex min-h-[70svh] items-end overflow-hidden bg-primary text-white">
-        {project.image ? (
-          <MediaImage
-            src={project.image.src}
-            alt={project.image.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="-z-20 object-cover"
-          />
-        ) : (
-          <Image src="/common/banner-detail.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-60" />
-        )}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-primary via-primary/45 to-primary/10" />
-        <Section className="page-top w-full pb-10 lg:pb-14">
-          <Breadcrumbs
-            tone="dark"
-            crumbs={[{ label: "Projects", href: PROJECTS_HREF }, { label: project.title }]}
-            className="mb-8"
-          />
-          <Eyebrow tone="dark">{`Project ${String(index + 1).padStart(2, "0")}${project.category ? ` · ${project.category}` : ""}`}</Eyebrow>
-          <h1 className="type-display-md capitalize tracking-[0.07em]! mt-4 max-w-4xl">{project.title}</h1>
-        </Section>
-      </section>
+      {/* Title block, then a facts strip and the story. */}
+      <Section className="page-top w-full pb-10 lg:pb-14">
+        <Breadcrumbs crumbs={[{ label: "Projects", href: PROJECTS_HREF }, { label: project.title }]} className="mb-8" />
+        <Eyebrow>{`Project ${String(index + 1).padStart(2, "0")}${project.category ? ` · ${project.category}` : ""}`}</Eyebrow>
+        <h1 className="type-display-md capitalize tracking-[0.07em]! mt-4 max-w-4xl">{project.title}</h1>
+      </Section>
 
       {/* Facts strip */}
       <div className="border-b border-line bg-surface">
@@ -106,13 +87,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {/* The story: the overview stays pinned on the left while the description scrolls. */}
       <Section spacing="default">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
-          <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-4">
+        <SectionDecor side="right" />
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-0">
+          <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-4 lg:pr-16">
             <Eyebrow>Project overview</Eyebrow>
             {project.summary && <p className="type-h4 text-charcoal">{project.summary}</p>}
+            {project.image && (
+              <div className="relative aspect-4/3 overflow-hidden bg-surface">
+                <MediaImage src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+              </div>
+            )}
           </div>
           {hasDescription && (
-            <Reveal className="lg:col-span-8">
+            <Reveal className="lg:col-span-8 lg:border-l lg:border-line lg:pl-16">
               <div className="blog-content" dangerouslySetInnerHTML={{ __html: project.descriptionHtml }} />
             </Reveal>
           )}
@@ -121,6 +108,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {/* Previous / next + related */}
       <Section spacing="default" className="bg-surface">
+        <SectionDecor side="left" />
         {all.length > 1 && (
           <nav aria-label="Previous and next project" className="grid grid-cols-2 gap-6 border-b border-line pb-8">
             <Link href={`/projects/${prev.slug}`} className="group flex flex-col gap-2">

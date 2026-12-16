@@ -3,9 +3,23 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/src/types";
 
-export default function ProjectCard({ project, showCategory = true }: { project: Project; showCategory?: boolean }) {
+export default function ProjectCard({
+  project,
+  showCategory = true,
+  number,
+}: {
+  project: Project;
+  showCategory?: boolean;
+  /** Optional position label shown above the image, at the right end. */
+  number?: number;
+}) {
   return (
     <Link href={`/projects/${project.slug}`} className="group flex flex-col gap-4">
+      {number !== undefined && (
+        <span aria-hidden className="type-h3 text-right tabular-nums text-primary">
+          {String(number).padStart(2, "0")}
+        </span>
+      )}
       <div className="relative aspect-4/3 overflow-hidden bg-surface">
         {project.image && (
           <MediaImage

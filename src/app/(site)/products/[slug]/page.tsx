@@ -1,7 +1,9 @@
 import TextLink from "@/src/components/common/TextLink";
 import { notFound } from "next/navigation";
+import { MessagesSquare, Plus } from "lucide-react";
 import Breadcrumbs from "@/src/components/common/Breadcrumbs";
 import Section from "@/src/components/common/Section";
+import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Button from "@/src/components/common/Button";
 import Reveal from "@/src/components/common/Reveal";
@@ -46,48 +48,88 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
-      {/* Catalogue layout: large product picture beside the title, description and quote panel. */}
-      <Section className="page-top pb-16 lg:pb-24">
+      {/* Hero: title, summary and quote button beside the picture; then the overview and a quote band. */}
+      <Section className="page-top pb-12 lg:pb-16">
         <Breadcrumbs crumbs={[{ label: "Products", href: "/products" }, { label: product.title }]} className="mb-8" />
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
-          <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:col-span-7">
-            <div className="relative aspect-square overflow-hidden bg-catalogue clip-corner sm:aspect-4/3">
-              {product.image && (
-                <div className="absolute inset-8">
-                  <MediaImage
-                    src={product.image.src}
-                    alt={product.image.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 56vw, 100vw"
-                    className="object-contain"
-                  />
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col gap-5 bg-primary p-8 text-white">
-              <p className="type-h4 capitalize tracking-[0.07em]!">Get a quote for this range</p>
-              <p className="type-body-sm text-white/70">
-                Share your layout, drawings or measurements and we&apos;ll come back with options and a quote.
-              </p>
-              <Button href={`${ENQUIRY_HREF.split("#")[0]}?product=${product.slug}#enquiry`} variant="light" className="self-start">Request a quote</Button>
-            </div>
-          </div>
-
-          <Reveal className="flex flex-col gap-6 lg:col-span-5" childrenMode stagger={0.08}>
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <Reveal className="flex flex-col gap-6" childrenMode stagger={0.08}>
             <Eyebrow>{`Product range ${String(index + 1).padStart(2, "0")}`}</Eyebrow>
             <h1 className="type-display-md capitalize tracking-[0.07em]!">{product.title}</h1>
             {product.summary && <p className="type-body-lg text-gray">{product.summary}</p>}
-            {hasDescription ? (
-              <div className="blog-content" dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
-            ) : (
-              <p className="type-body text-gray">
-                Contact us for the specification, sizes and finishes available for this range.
-              </p>
-            )}
+            <Button href={`${ENQUIRY_HREF.split("#")[0]}?product=${product.slug}#enquiry`} className="mt-2 self-start">Request a quote</Button>
           </Reveal>
+          <div className="relative aspect-4/3 overflow-hidden bg-catalogue clip-corner">
+            {product.image && (
+              <div className="absolute inset-8">
+                <MediaImage
+                  src={product.image.src}
+                  alt={product.image.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-contain"
+                />
+              </div>
+            )}
+          </div>
         </div>
       </Section>
+
+      <Section spacing="default" className="bg-surface">
+        <SectionDecor side="right" />
+        {hasDescription ? (
+          <div className="blog-content" dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
+        ) : (
+          <p className="type-body text-gray">
+            Contact us for the specification, sizes and finishes available for this range.
+          </p>
+        )}
+      </Section>
+
+      <section className="bg-primary text-white">
+        <Section spacing="default">
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-12">
+            <div className="flex max-w-2xl flex-col gap-3">
+              <p className="type-h3 capitalize tracking-[0.07em]!">Get a quote for this range</p>
+              <p className="type-body text-white/70">
+                Share your layout, drawings or measurements and we&apos;ll come back with options and a quote.
+              </p>
+            </div>
+            <Button href={`${ENQUIRY_HREF.split("#")[0]}?product=${product.slug}#enquiry`} variant="light" className="self-start md:self-auto">Request a quote</Button>
+          </div>
+        </Section>
+      </section>
+
+      {product.faqs.length > 0 && (
+        <Section spacing="default">
+          <SectionDecor side="left" />
+          <div className="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-4 text-center">
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="type-display-sm capitalize tracking-[0.07em]!">Frequently asked questions</h2>
+          </div>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+            <div className="flex flex-col items-center gap-6 bg-linear-to-br from-primary to-[#2f6bd6] p-8 text-center text-white lg:col-span-4 lg:min-h-96 lg:justify-center">
+              <MessagesSquare aria-hidden size={48} strokeWidth={1.5} />
+              <p className="type-h4 capitalize tracking-[0.07em]!">Do you have more questions?</p>
+              <p className="type-body-sm text-white/80">
+                Share your requirements and our team will help with answers, guidance and a quote.
+              </p>
+              <Button href={`${ENQUIRY_HREF.split("#")[0]}?product=${product.slug}#enquiry`} variant="light">Send an enquiry</Button>
+            </div>
+            <div className="flex flex-col gap-3 lg:col-span-8">
+              {product.faqs.map((f, i) => (
+                <details key={f.question} open={i === 0} className="group bg-surface p-5 transition-colors open:bg-primary/5">
+                  <summary className="type-h5 flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                    {f.question}
+                    <Plus aria-hidden size={18} className="shrink-0 text-primary transition-transform group-open:rotate-45" />
+                  </summary>
+                  <p className="type-body-sm mt-3 whitespace-pre-line text-gray">{f.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )}
 
       {others.length > 0 && (
         <Section spacing="default" className="bg-surface">

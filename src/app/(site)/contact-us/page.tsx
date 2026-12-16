@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Section from "@/src/components/common/Section";
+import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Reveal from "@/src/components/common/Reveal";
 import EnquiryForm from "@/src/components/common/EnquiryForm";
@@ -25,6 +26,7 @@ export default async function ContactPage() {
     <>
       {/* Intro */}
       <Section className="page-top pb-12 lg:pb-16">
+        <SectionDecor side="right" />
         <Reveal className="flex flex-col gap-4" childrenMode stagger={0.08}>
           <Eyebrow>Fast Track Metallic · Contact</Eyebrow>
           <h1 className="type-display-md capitalize tracking-[0.07em]!">Let&apos;s talk about your project.</h1>

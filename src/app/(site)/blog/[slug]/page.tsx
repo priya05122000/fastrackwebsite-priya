@@ -2,15 +2,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/src/components/common/Breadcrumbs";
+import Eyebrow from "@/src/components/common/Eyebrow";
+import BlogCard from "@/src/components/cards/BlogCard";
 import Section from "@/src/components/common/Section";
+import SectionDecor from "@/src/components/common/SectionDecor";
 import TextLink from "@/src/components/common/TextLink";
-import Button from "@/src/components/common/Button";
 import MediaImage from "@/src/components/common/MediaImage";
 import { getBlogBySlug, getBlogList } from "@/src/service/blogs";
 import { excerpt, isBlankHtml } from "@/src/lib/html";
 import { formatDate } from "@/src/lib/date";
 import { pageMetadata } from "@/src/lib/seo";
-import { ENQUIRY_HREF } from "@/src/lib/site-links";
+import ShareLinks from "@/src/components/common/ShareLinks";
+import { SITE_URL } from "@/src/lib/site-links";
 
 // Posts added in the admin panel later are rendered on first visit (and cached for a minute);
 // an unknown slug is a 404.
@@ -49,43 +52,17 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
   return (
     <>
-      {/* Split hero: brand panel with the title, post image on the right. */}
-      <section className="page-top bg-primary text-white">
-        <div className="grid lg:grid-cols-2">
-          <div className="flex flex-col justify-center gap-5 px-6 py-12 sm:px-10 lg:py-20 lg:pr-14 lg:pl-[max(2.5rem,calc((100vw-75rem)/2))]">
-            <Breadcrumbs crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]} tone="dark" className="mb-4" />
-            <h1 className="type-display-md capitalize tracking-[0.07em]! text-white">{post.title}</h1>
-            {post.excerpt && <p className="type-body text-white/75">{post.excerpt}</p>}
-          </div>
-          <div className="relative min-h-64 sm:min-h-96 lg:min-h-120">
-            <MediaImage src={post.image.src} alt={post.image.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-          </div>
-        </div>
-        <div className="border-t border-white/15 px-6 py-4 sm:px-10 lg:px-[max(2.5rem,calc((100vw-75rem)/2))]">
-          <p className="type-overline text-white/80">{[post.tags[0], date, `${post.readMinutes} min read`].filter(Boolean).join(" · ")}</p>
-        </div>
+      {/* Solid banner with the title, then the picture below it. */}
+      <section className="bg-linear-to-r from-primary from-30% via-[#1b2fa8] via-50% to-[#2f6bd6] to-80% text-white">
+        <Section className="page-top w-full pb-10 lg:pb-14">
+          <Breadcrumbs tone="dark" crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]} className="mb-8" />
+          <Eyebrow tone="dark">{[post.tags[0], date, `${post.readMinutes} min read`].filter(Boolean).join(" · ")}</Eyebrow>
+          <h1 className="type-display-md capitalize tracking-[0.07em]! mt-4 max-w-4xl">{post.title}</h1>
+        </Section>
       </section>
 
-      {/* Author and date on the left, excerpt as a pull-quote on the right. */}
-      {(post.author || post.excerpt) && (
-        <Section className="bg-surface" spacing="default">
-          <div className="grid gap-8 lg:grid-cols-[1fr_2.2fr] lg:gap-12">
-            <div className="flex flex-col gap-6">
-              {post.author && (
-                <div>
-                  <p className="type-overline text-gray">Written by</p>
-                  <p className="type-h5 mt-1">{post.author}</p>
-                </div>
-              )}
-              {date && <p className="type-overline text-gray">{date}</p>}
-            </div>
-            {post.excerpt && <p className="type-h3 text-primary">{post.excerpt}</p>}
-          </div>
-        </Section>
-      )}
-
       <Section spacing="default">
-        <div className="grid gap-12 lg:grid-cols-[1fr_2.2fr] lg:gap-12">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr_0.6fr] lg:gap-12">
           {recent.length > 0 && (
             <aside aria-label="Recent articles" className="order-2 lg:order-1">
               <div className="lg:sticky lg:top-28">
@@ -106,11 +83,17 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                   ))}
                 </ul>
                 <TextLink href="/blog" className="mt-8 inline-block">All articles</TextLink>
+                <div className="mt-8">
+                  <ShareLinks url={`${SITE_URL}/blog/${post.slug}`} title={post.title} className="flex-wrap" />
+                </div>
               </div>
             </aside>
           )}
 
           <div className="order-1 min-w-0 lg:order-2">
+            <div className="relative mb-10 aspect-2/1 overflow-hidden bg-surface">
+              <MediaImage src={post.image.src} alt={post.image.alt} fill priority sizes="(min-width: 1280px) 700px, 100vw" className="object-cover" />
+            </div>
             {!isBlankHtml(post.contentHtml) && (
               <article className="blog-content" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
             )}
@@ -127,15 +110,32 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               ) : (
                 <span />
               )}
-              <Button href={ENQUIRY_HREF} className="self-start">Send an enquiry</Button>
             </div>
           </div>
+
+          {(post.author || date || post.excerpt) && (
+            <aside aria-label="Article details" className="order-3">
+              <div className="flex flex-col gap-6 lg:sticky lg:top-28">
+                <div className="flex flex-col gap-2">
+                  {post.author && (
+                    <div>
+                      <p className="type-overline text-gray">Written by</p>
+                      <p className="type-h5 mt-1">{post.author}</p>
+                    </div>
+                  )}
+                  {date && <p className="type-overline text-gray">{date}</p>}
+                </div>
+                {post.excerpt && <p className="type-body text-primary">{post.excerpt}</p>}
+              </div>
+            </aside>
+          )}
         </div>
       </Section>
 
-      {(newer || older) && (
-        <Section spacing="default" className="bg-surface">
-          <nav aria-label="Newer and older articles" className="grid grid-cols-2 gap-6">
+      <Section spacing="default" className="bg-surface">
+        <SectionDecor side="left" />
+        {(newer || older) && (
+          <nav aria-label="Newer and older articles" className="grid grid-cols-2 gap-6 border-b border-line pb-8">
             {older ? (
               <Link href={`/blog/${older.slug}`} className="group flex flex-col gap-2">
                 <span className="type-overline inline-flex items-center gap-2 text-gray">
@@ -155,8 +155,27 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
               </Link>
             ) : <span />}
           </nav>
-        </Section>
-      )}
+        )}
+
+        {recent.length > 0 && (
+          <>
+            <div className="mt-14 mb-10 flex items-end justify-between gap-6">
+              <div>
+                <Eyebrow>Keep reading</Eyebrow>
+                <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">More articles</h2>
+              </div>
+              <TextLink href="/blog" className="shrink-0">All articles</TextLink>
+            </div>
+            <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+              {recent.map((p) => (
+                <li key={p.slug}>
+                  <BlogCard post={p} />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Section>
     </>
   );
 }
