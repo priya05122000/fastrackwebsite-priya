@@ -24,7 +24,7 @@ export default async function ContactCta({
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
         <Reveal className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
           <Eyebrow>Quick support</Eyebrow>
-          <h2 className="type-display-sm uppercase tracking-[0.04em]!">{title}</h2>
+          <h2 className="type-display-sm capitalize tracking-[0.07em]!">{title}</h2>
           {text && <p className="type-body-sm mt-2 max-w-md text-gray">{text}</p>}
           <div className="type-body-sm mt-2 flex flex-col gap-2 text-gray">
             <a href={TEL_HREF} className="inline-flex items-center gap-3 hover:text-primary">

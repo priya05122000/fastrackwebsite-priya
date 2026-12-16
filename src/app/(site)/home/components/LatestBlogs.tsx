@@ -9,7 +9,7 @@ export default function LatestBlogs({ posts }: { posts: BlogPost[] }) {
   return (
     <Section spacing="default" className="bg-surface">
       <div className="flex items-end justify-between gap-6 border-b border-line pb-6">
-        <h2 className="type-display-sm uppercase tracking-[0.04em]!">Blogs</h2>
+        <h2 className="type-display-sm capitalize tracking-[0.07em]!">Blogs</h2>
         <TextLink href="/blog" className="shrink-0">View all articles</TextLink>
       </div>
 

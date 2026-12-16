@@ -41,7 +41,7 @@ export default function Navbar() {
   // Lock page scroll (native + Lenis) while the menu is open.
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
-    document.documentElement.style.backgroundColor = open ? "var(--primary)" : "";
+    document.documentElement.style.backgroundColor = open ? "var(--color-primary)" : "";
     if (open) window.__lenis?.stop();
     else window.__lenis?.start();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -81,7 +81,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${
-        scrolled && !open ? "shadow-[0_6px_24px_-12px_rgb(10_22_40/0.25)]" : ""
+        scrolled && !open ? "shadow-[0_6px_24px_-12px_rgb(4_2_134/0.25)]" : ""
       }`}
     >
       <a
@@ -111,8 +111,8 @@ export default function Navbar() {
           <Image
             src="/logo/fasttrack-logo-dark.png"
             alt={SITE_NAME}
-            width={1834}
-            height={331}
+            width={998}
+            height={219}
             priority
             sizes="(min-width: 640px) 222px, 200px"
             className="h-9 w-auto sm:h-10"

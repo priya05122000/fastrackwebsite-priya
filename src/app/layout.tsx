@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
-import { figtree, tenorSans } from "../lib/font";
+import { figtree, raleway } from "../lib/font";
 import { baseOpenGraph, DEFAULT_OG_IMAGE } from "../lib/seo";
 import { SITE_URL } from "../lib/site-links";
 import { SITE_DESCRIPTION, SITE_NAME } from "../data/site";
@@ -34,19 +34,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1628",
+  themeColor: "#040286",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${tenorSans.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${raleway.variable} ${figtree.variable}`}>
       <body className="antialiased overflow-x-hidden">
         {children}
         <Toaster
           position="top-center"
           toastOptions={{
             duration: 4000,
-            style: { background: "var(--primary)", color: "#fff", fontSize: "14px" },
+            style: { background: "var(--color-primary)", color: "#fff", fontSize: "14px" },
           }}
         />
       </body>

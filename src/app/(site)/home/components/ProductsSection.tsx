@@ -92,7 +92,7 @@ function ProductsCarousel({ products }: { products: Product[] }) {
         >
           <div>
             <p className="type-overline text-gray">Our products</p>
-            <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4 max-w-2xl">
+            <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4 max-w-2xl">
               Stainless steel products for commercial &amp; industrial applications
             </h2>
           </div>
@@ -136,7 +136,7 @@ function ProductsCarousel({ products }: { products: Product[] }) {
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <span className="type-overline text-gray">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="type-h5 uppercase tracking-[0.04em]!">{p.title}</h3>
+                    <h3 className="type-h5 capitalize tracking-[0.07em]!">{p.title}</h3>
                     {p.summary && <p className="type-body-sm text-gray">{p.summary}</p>}
                   </div>
                 </Link>

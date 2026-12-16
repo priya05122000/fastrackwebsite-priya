@@ -20,7 +20,7 @@ export default function ProjectCard({ project, showCategory = true }: { project:
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           {showCategory && project.category && <span className="type-overline text-gray">{project.category}</span>}
-          <h3 className="type-h5 uppercase tracking-[0.04em]!">{project.title}</h3>
+          <h3 className="type-h5 capitalize tracking-[0.07em]!">{project.title}</h3>
           {project.summary && <p className="type-body-sm line-clamp-2 text-gray">{project.summary}</p>}
         </div>
         <span

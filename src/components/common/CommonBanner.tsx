@@ -67,7 +67,7 @@ export default function CommonBanner({
 
         <div className="max-w-3xl flex flex-col gap-4">
           {eyebrow && <Eyebrow tone="dark">{eyebrow}</Eyebrow>}
-          <h1 className="type-display-md uppercase tracking-[0.04em]!">{title}</h1>
+          <h1 className="type-display-md capitalize tracking-[0.07em]!">{title}</h1>
           {intro && <p className="type-body-sm mt-2 text-white/70 max-w-xl">{intro}</p>}
         </div>
       </Section>

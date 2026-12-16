@@ -1,8 +1,9 @@
+import Image from "next/image";
 import MediaImage from "@/src/components/common/MediaImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import CommonBanner from "@/src/components/common/CommonBanner";
+import Breadcrumbs from "@/src/components/common/Breadcrumbs";
 import Section from "@/src/components/common/Section";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Button from "@/src/components/common/Button";
@@ -60,46 +61,62 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <>
-      <CommonBanner
-        eyebrow={`Project ${String(index + 1).padStart(2, "0")}${project.category ? ` · ${project.category}` : ""}`}
-        title={project.title}
-        intro={project.summary || undefined}
-        image="/common/banner-detail.webp"
-        breadcrumbs={[{ label: "Projects", href: PROJECTS_HREF }, { label: project.title }]}
-      />
+      {/* Full-width picture with the title over it, then a facts strip and the story. */}
+      <section className="relative isolate flex min-h-[70svh] items-end overflow-hidden bg-primary text-white">
+        {project.image ? (
+          <MediaImage
+            src={project.image.src}
+            alt={project.image.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="-z-20 object-cover"
+          />
+        ) : (
+          <Image src="/common/banner-detail.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover opacity-60" />
+        )}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-primary via-primary/45 to-primary/10" />
+        <Section className="page-top w-full pb-10 lg:pb-14">
+          <Breadcrumbs
+            tone="dark"
+            crumbs={[{ label: "Projects", href: PROJECTS_HREF }, { label: project.title }]}
+            className="mb-8"
+          />
+          <Eyebrow tone="dark">{`Project ${String(index + 1).padStart(2, "0")}${project.category ? ` · ${project.category}` : ""}`}</Eyebrow>
+          <h1 className="type-display-md capitalize tracking-[0.07em]! mt-4 max-w-4xl">{project.title}</h1>
+        </Section>
+      </section>
 
-      {/* Overview + project facts */}
-      <Section spacing="default">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="flex flex-col lg:col-span-7" childrenMode stagger={0.08}>
-            <Eyebrow>Project overview</Eyebrow>
-            <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">{project.title}</h2>
-            {hasDescription && (
-              <div className="blog-content mt-6" dangerouslySetInnerHTML={{ __html: project.descriptionHtml }} />
-            )}
-            {project.image && (
-              <div className="relative mt-10 aspect-2/1 overflow-hidden bg-surface">
-                <MediaImage src={project.image.src} alt={project.image.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
+      {/* Facts strip */}
+      <div className="border-b border-line bg-surface">
+        <Section>
+          <dl className="grid grid-cols-2 items-center gap-x-8 gap-y-5 py-7 sm:grid-cols-3 lg:grid-cols-[repeat(3,minmax(0,1fr))_auto]">
+            {facts.map((f) => (
+              <div key={f.label} className="flex flex-col gap-1">
+                <dt className="type-overline text-gray">{f.label}</dt>
+                <dd className="type-body text-charcoal">{f.value}</dd>
               </div>
-            )}
-          </Reveal>
-
-          <Reveal className="lg:col-span-4 lg:col-start-9">
-            <div className="flex flex-col gap-6 border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-28">
-              <p className="type-overline text-gray">Project details</p>
-              <dl className="flex flex-col">
-                {facts.map((f) => (
-                  <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-line py-3 first:pt-0">
-                    <dt className="type-body-sm text-gray">{f.label}</dt>
-                    <dd className="type-body-sm text-right text-charcoal">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Button href={ENQUIRY_HREF} className="self-start">Start a similar project</Button>
+            ))}
+            <div className="col-span-2 sm:col-span-3 lg:col-span-1 lg:col-start-4">
+              <Button href={ENQUIRY_HREF}>Start a similar project</Button>
             </div>
-          </Reveal>
-        </div>
+          </dl>
+        </Section>
+      </div>
 
+      {/* The story: the overview stays pinned on the left while the description scrolls. */}
+      <Section spacing="default">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-4">
+            <Eyebrow>Project overview</Eyebrow>
+            {project.summary && <p className="type-h4 text-charcoal">{project.summary}</p>}
+          </div>
+          {hasDescription && (
+            <Reveal className="lg:col-span-8">
+              <div className="blog-content" dangerouslySetInnerHTML={{ __html: project.descriptionHtml }} />
+            </Reveal>
+          )}
+        </div>
       </Section>
 
       {/* Previous / next + related */}
@@ -111,14 +128,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 <ArrowLeft aria-hidden size={14} className="transition-transform group-hover:-translate-x-0.5" />
                 Previous
               </span>
-              <span className="type-h5 uppercase tracking-[0.04em]! group-hover:text-primary/70">{prev.title}</span>
+              <span className="type-h5 capitalize tracking-[0.07em]! group-hover:text-primary/70">{prev.title}</span>
             </Link>
             <Link href={`/projects/${next.slug}`} className="group flex flex-col items-end gap-2 text-right">
               <span className="type-overline inline-flex items-center gap-2 text-gray">
                 Next
                 <ArrowRight aria-hidden size={14} className="transition-transform group-hover:translate-x-0.5" />
               </span>
-              <span className="type-h5 uppercase tracking-[0.04em]! group-hover:text-primary/70">{next.title}</span>
+              <span className="type-h5 capitalize tracking-[0.07em]! group-hover:text-primary/70">{next.title}</span>
             </Link>
           </nav>
         )}
@@ -126,7 +143,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         {related.length > 0 && (
           <>
             <div className="mt-14 mb-10 flex items-end justify-between gap-6">
-              <h2 className="type-display-sm uppercase tracking-[0.04em]!">Related projects</h2>
+              <h2 className="type-display-sm capitalize tracking-[0.07em]!">Related projects</h2>
               <TextLink href={PROJECTS_HREF} className="shrink-0">All projects</TextLink>
             </div>
             <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

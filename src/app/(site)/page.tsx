@@ -39,7 +39,7 @@ export default async function HomePage() {
       <AboutTeaser />
       <ProductsSection products={products.data.slice(0, 12)} />
       <WhyChooseUs />
-      <ProjectsTeaser projects={projects.data} />
+      <ProjectsTeaser projects={projects.data.slice(0, 4)} />
       <WorkProcess />
       <Testimonial items={testimonials.data} />
       <LatestBlogs posts={blogs.data.slice(0, 3)} />

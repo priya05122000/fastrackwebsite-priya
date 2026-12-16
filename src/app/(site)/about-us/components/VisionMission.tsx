@@ -27,7 +27,7 @@ export default function VisionMission() {
 
         <Reveal className="flex flex-col lg:col-span-6 lg:col-start-7" childrenMode stagger={0.08}>
           <Eyebrow tone="dark">Our mission</Eyebrow>
-          <h2 className="type-h3 uppercase tracking-[0.04em]! mt-4 leading-[1.35]!">{MISSION}</h2>
+          <h2 className="type-h3 capitalize tracking-[0.07em]! mt-4 leading-[1.35]!">{MISSION}</h2>
           <p className="type-body-sm mt-6 text-white/70">{MISSION_DETAIL}</p>
 
           <Eyebrow tone="dark" className="mt-10">Our vision</Eyebrow>
@@ -36,7 +36,7 @@ export default function VisionMission() {
           <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-white/15 pt-8 sm:grid-cols-3 sm:gap-8">
             {PRIORITIES.map((item) => (
               <div key={item.title} className="flex flex-col gap-2">
-                <dt className="type-h5 uppercase tracking-[0.04em]!">{item.title}</dt>
+                <dt className="type-h5 capitalize tracking-[0.07em]!">{item.title}</dt>
                 <dd className="type-body-sm text-white/60">{item.text}</dd>
               </div>
             ))}

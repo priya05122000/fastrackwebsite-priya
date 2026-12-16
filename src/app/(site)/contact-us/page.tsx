@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
   exact: true,
 });
 
-const titleClass = "type-h4 uppercase tracking-[0.04em]!";
+const titleClass = "type-h4 capitalize tracking-[0.07em]!";
 const textClass = "type-body-sm text-gray";
 
 export default async function ContactPage() {
@@ -27,7 +27,7 @@ export default async function ContactPage() {
       <Section className="page-top pb-12 lg:pb-16">
         <Reveal className="flex flex-col gap-4" childrenMode stagger={0.08}>
           <Eyebrow>Fast Track Metallic · Contact</Eyebrow>
-          <h1 className="type-display-md uppercase tracking-[0.04em]!">Let&apos;s talk about your project.</h1>
+          <h1 className="type-display-md capitalize tracking-[0.07em]!">Let&apos;s talk about your project.</h1>
           <p className="type-body mt-2 max-w-xl text-gray">
             Looking for stainless steel furniture or metal fabrication solutions? Share your
             requirements with our team. We&apos;ll get back to you to discuss the next steps.
@@ -84,7 +84,7 @@ export default async function ContactPage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
           <Reveal className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
             <Eyebrow>Quick support</Eyebrow>
-            <h2 className="type-display-sm uppercase tracking-[0.04em]!">Send an enquiry</h2>
+            <h2 className="type-display-sm capitalize tracking-[0.07em]!">Send an enquiry</h2>
             <p className="type-body-sm mt-2 max-w-md text-gray">
               Share your requirements with our team and we&apos;ll get back to you to discuss the next
               steps. Include the product, quantities, sizes and site location if you have them.

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import CommonBanner from "@/src/components/common/CommonBanner";
+import Breadcrumbs from "@/src/components/common/Breadcrumbs";
+import Eyebrow from "@/src/components/common/Eyebrow";
 import Section from "@/src/components/common/Section";
-import Reveal from "@/src/components/common/Reveal";
 import TextLink from "@/src/components/common/TextLink";
 import Button from "@/src/components/common/Button";
 import BlogCard from "@/src/components/cards/BlogCard";
@@ -50,55 +50,42 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
   return (
     <>
-      <CommonBanner
-        eyebrow={[post.tags[0], date, `${post.readMinutes} min read`].filter(Boolean).join(" · ")}
-        title={post.title}
-        intro={post.excerpt || undefined}
-        image="/common/banner-detail.webp"
-        breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
-      />
+      {/* Editorial layout: centred reading column, no side card. */}
+      <Section width="narrow" className="page-top pb-10 lg:pb-14">
+        <Breadcrumbs crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]} className="mb-8" />
+        <div className="flex flex-col gap-5">
+          <Eyebrow>{[post.tags[0], date, `${post.readMinutes} min read`].filter(Boolean).join(" · ")}</Eyebrow>
+          <h1 className="type-display-md capitalize tracking-[0.07em]!">{post.title}</h1>
+          {post.excerpt && <p className="type-body-lg text-gray">{post.excerpt}</p>}
+        </div>
+      </Section>
 
-      <Section spacing="default">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="flex flex-col gap-10 lg:col-span-8">
-            <div className="relative aspect-2/1 overflow-hidden bg-surface">
-              <MediaImage src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
-            </div>
-            {!isBlankHtml(post.contentHtml) && (
-              <article className="blog-content" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+      <Section>
+        <div className="relative aspect-2/1 overflow-hidden bg-surface lg:aspect-21/9">
+          <MediaImage src={post.image.src} alt={post.image.alt} fill priority sizes="(min-width: 1280px) 1100px, 100vw" className="object-cover" />
+        </div>
+      </Section>
+
+      <Section width="narrow" spacing="default">
+        <div className="mx-auto max-w-2xl">
+          {!isBlankHtml(post.contentHtml) && (
+            <article className="blog-content" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+          )}
+
+          <div className="mt-12 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+            {post.tags.length > 0 ? (
+              <ul aria-label="Tags" className="flex flex-wrap gap-2">
+                {post.tags.map((tag) => (
+                  <li key={tag} className="type-overline border border-line bg-white px-3 py-1.5 text-gray">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span />
             )}
-          </Reveal>
-
-          <Reveal className="lg:col-span-4">
-            <aside className="flex flex-col gap-6 border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-28">
-              <p className="type-overline text-gray">Article details</p>
-              <dl className="flex flex-col">
-                {[
-                  { label: "Published", value: date },
-                  { label: "Reading time", value: `${post.readMinutes} min read` },
-                ]
-                  .filter((f) => f.value)
-                  .map((f) => (
-                    <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-line py-3 first:pt-0">
-                      <dt className="type-body-sm text-gray">{f.label}</dt>
-                      <dd className="type-body-sm text-right text-charcoal">{f.value}</dd>
-                    </div>
-                  ))}
-              </dl>
-
-              {post.tags.length > 0 && (
-                <ul aria-label="Tags" className="flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <li key={tag} className="type-overline border border-line bg-white px-3 py-1.5 text-gray">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <Button href={ENQUIRY_HREF} className="self-start">Send an enquiry</Button>
-            </aside>
-          </Reveal>
+            <Button href={ENQUIRY_HREF} className="self-start">Send an enquiry</Button>
+          </div>
         </div>
       </Section>
 
@@ -111,7 +98,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                   <ArrowLeft aria-hidden size={14} className="transition-transform group-hover:-translate-x-0.5" />
                   Older
                 </span>
-                <span className="type-h5 uppercase tracking-[0.04em]! group-hover:text-primary/70">{older.title}</span>
+                <span className="type-h5 capitalize tracking-[0.07em]! group-hover:text-primary/70">{older.title}</span>
               </Link>
             ) : <span />}
             {newer ? (
@@ -120,7 +107,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                   Newer
                   <ArrowRight aria-hidden size={14} className="transition-transform group-hover:translate-x-0.5" />
                 </span>
-                <span className="type-h5 uppercase tracking-[0.04em]! group-hover:text-primary/70">{newer.title}</span>
+                <span className="type-h5 capitalize tracking-[0.07em]! group-hover:text-primary/70">{newer.title}</span>
               </Link>
             ) : <span />}
           </nav>
@@ -129,7 +116,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         {related.length > 0 && (
           <>
             <div className="mt-14 mb-10 flex items-end justify-between gap-6">
-              <h2 className="type-display-sm uppercase tracking-[0.04em]!">More articles</h2>
+              <h2 className="type-display-sm capitalize tracking-[0.07em]!">More articles</h2>
               <TextLink href="/blog" className="shrink-0">All articles</TextLink>
             </div>
             <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

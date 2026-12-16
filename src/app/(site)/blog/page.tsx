@@ -19,7 +19,7 @@ export default async function BlogPage() {
       <Section className="page-top pb-12 lg:pb-16">
         <Reveal className="flex flex-col gap-4" childrenMode stagger={0.08}>
           <Eyebrow>Fast Track Metallic · Blog</Eyebrow>
-          <h1 className="type-display-md uppercase tracking-[0.04em]!">Industry insights</h1>
+          <h1 className="type-display-md capitalize tracking-[0.07em]!">Industry insights</h1>
           <p className="type-body mt-2 max-w-xl text-gray">
             Articles on stainless steel fabrication, equipment and furniture for commercial and industrial spaces.
           </p>

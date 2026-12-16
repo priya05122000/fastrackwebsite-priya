@@ -10,7 +10,7 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
     <Section spacing="default" id="projects" className="scroll-mt-16 bg-surface">
       <Reveal className="mb-10 flex flex-col gap-4" childrenMode stagger={0.08}>
         <Eyebrow>Our projects</Eyebrow>
-        <h2 className="type-display-sm uppercase tracking-[0.04em]!">Recent work</h2>
+        <h2 className="type-display-sm capitalize tracking-[0.07em]!">Recent work</h2>
       </Reveal>
       {projects.length === 0 && (
         <p className="type-body text-gray">Our project gallery is being updated. Please check back soon.</p>

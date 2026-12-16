@@ -1,69 +1,42 @@
 @import "tailwindcss";
 
-/* ─────────────────────────────────────────────
-   DESIGN TOKENS
-   Palette: navy #0A1628, light #F5F7FA, white #FFFFFF. Headings are navy;
-   body text uses neutral greys, so the two read as different colours. Same token
-   names as the beach hotel site, so bg-primary / text-accent etc. still work.
-───────────────────────────────────────────── */
-:root {
-  --navy: #0a1628;
-  --light: #f5f7fa;
-  --white: #ffffff;
-  /* Hairline borders, e.g. the clients band. */
-  --line: #e2e8f0;
+/* ═════════════════════════════════════════════
+   THEME
+   Everything here becomes a Tailwind class AND a CSS variable, so there is one place to edit.
+     --color-primary  ->  bg-primary, text-primary, border-primary   and   var(--color-primary)
+   Change a colour here and the whole site follows.
+═════════════════════════════════════════════ */
+@theme static {
+  /* ── Colours ─────────────────────────────── */
+  --color-primary: #040286;            /* navy: navbar, footer, buttons, headings */
+  --color-primary-dark: #040286;       /* dark sections (same navy; split out so it can differ later) */
+  --color-accent: #040286;             /* links, bullets, highlights on light backgrounds */
+  --color-accent-bright: #ffffff;      /* highlights on dark backgrounds */
+  --color-accent-soft: #f5f7fa;
 
-  --background: var(--white);
-  --foreground: var(--navy);
-  --primary: var(--navy);
-  /* dark sections: hero, navbar, footer */
-  --primary-dark: var(--navy);
-  --accent: var(--navy);
-  /* highlights on light backgrounds */
-  --accent-bright: var(--white);
-  /* highlights on dark backgrounds */
-  --accent-soft: var(--light);
-  --surface: var(--light);
-  --steel: color-mix(in srgb, var(--navy) 45%, var(--white));
-  --silver: color-mix(in srgb, var(--navy) 14%, var(--white));
-  /* Neutral greys for body copy and labels (no navy tint). */
-  --gray: #5f6368;
-  --charcoal: #2e3033;
-  /* Heading colour; on navy sections headings take the section's text colour. */
-  --heading: var(--navy);
-}
+  --color-background: #ffffff;         /* page background */
+  --color-foreground: #040286;         /* default text colour */
+  --color-surface: #f5f7fa;            /* light grey sections and cards */
+  --color-line: #e2e8f0;               /* hairline borders */
 
-/* ─────────────────────────────────────────────
-   TAILWIND v4 THEME MAPPING
-───────────────────────────────────────────── */
-@theme inline {
-  /* Colors */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-dark: var(--primary-dark);
-  --color-accent: var(--accent);
-  --color-accent-bright: var(--accent-bright);
-  --color-accent-soft: var(--accent-soft);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-steel: var(--steel);
-  --color-silver: var(--silver);
-  --color-gray: var(--gray);
-  --color-charcoal: var(--charcoal);
+  --color-gray: #5f6368;               /* body copy and labels */
+  --color-charcoal: #2e3033;           /* main body text */
+  --color-steel: color-mix(in srgb, var(--color-primary) 45%, white);
+  --color-silver: color-mix(in srgb, var(--color-primary) 14%, white);
 
-  /* Fonts (variables come from src/lib/font.ts) */
-  --font-display: var(--font-tenor);
-  --font-sans: var(--font-figtree);
+  /* ── Fonts (the variables come from src/lib/font.ts) ── */
+  /* Headings: Raleway. To go back use var(--font-montserrat) (or var(--font-tenor)) here and the matching .variable in layout.tsx. */
+  --font-display: var(--font-raleway), system-ui, sans-serif;
+  --font-sans: var(--font-figtree);    /* body and buttons: Figtree */
 
-  /* Type scale — display */
+  /* ── Type scale: display ─────────────────── */
   --text-display-2xl: clamp(48px, 7.5vw, 104px);
   --text-display-xl: clamp(42px, 6vw, 80px);
   --text-display-lg: clamp(36px, 5vw, 64px);
   --text-display-md: clamp(30px, 4vw, 48px);
   --text-display-sm: clamp(26px, 3.4vw, 40px);
 
-  /* Type scale — headings */
+  /* ── Type scale: headings ────────────────── */
   --text-h1: clamp(32px, 4vw, 40px);
   --text-h2: clamp(24px, 3vw, 32px);
   --text-h3: clamp(20px, 2.5vw, 28px);
@@ -71,16 +44,21 @@
   --text-h5: clamp(16px, 1.5vw, 20px);
   --text-h6: clamp(15px, 1.2vw, 16px);
 
-  /* Type scale — body */
+  /* ── Type scale: body ────────────────────── */
   --text-body-xl: clamp(18px, 1.8vw, 20px);
   --text-body-lg: clamp(16px, 1.5vw, 18px);
   --text-body: clamp(15px, 1.2vw, 16px);
   --text-body-sm: clamp(13px, 1.2vw, 14px);
 
-  /* Type scale — interactive */
+  /* ── Type scale: buttons and labels ──────── */
   --text-button: 14px;
   --text-label: 12px;
   --text-overline: 11px;
+}
+
+/* Heading colour. Headings are navy; on navy sections they take the section's text colour (see base). */
+:root {
+  --heading: var(--color-primary);
 }
 
 /* ─────────────────────────────────────────────
@@ -98,8 +76,8 @@
   }
 
   body {
-    background: var(--background);
-    color: var(--charcoal);
+    background: var(--color-background);
+    color: var(--color-charcoal);
     font-family: var(--font-figtree), system-ui, sans-serif;
   }
 
@@ -112,22 +90,23 @@
   }
 
   ::selection {
-    background: var(--accent);
+    background: var(--color-accent);
     color: #fff;
   }
 
   /* Navy ring with a white halo: visible on both light and navy sections. */
   :focus-visible {
-    outline: 2px solid var(--navy);
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px var(--white);
+    box-shadow: 0 0 0 4px #ffffff;
   }
 }
 
 /* ─────────────────────────────────────────────
-   UTILITY CLASSES
+   TYPOGRAPHY AND SHAPE UTILITIES
 ───────────────────────────────────────────── */
 @layer utilities {
+  /* Kept for inner scrollers; the page-level scrollbar is hidden globally in the base layer. */
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -149,8 +128,8 @@
   .type-h4,
   .type-h5,
   .type-h6 {
-    font-family: var(--font-tenor), system-ui, sans-serif;
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.12;
   }
@@ -205,7 +184,7 @@
 }
 
 /* ─────────────────────────────────────────────
-   SECTION SPACING
+   LAYOUT UTILITIES
    Vertical rhythm shared by every section. Use through <Section spacing="default">,
    or directly on full-bleed wrappers that hold their own background layers.
 ───────────────────────────────────────────── */
@@ -221,6 +200,13 @@
 }
 
 /* Top padding for the first section on a page, clearing the fixed navbar. */
+@utility page-top {
+  padding-top: calc(var(--spacing) * 32);
+  @variant lg {
+    padding-top: calc(var(--spacing) * 36);
+  }
+}
+
 /* Product catalogue backdrop: soft studio sweep with a faint floor shadow, behind
    the transparent product cut-outs (card frames, home carousel, detail page). */
 @utility bg-catalogue {
@@ -231,19 +217,26 @@
     radial-gradient(ellipse 85% 75% at 50% 38%, #ffffff 0%, #f4f6f9 45%, #e3e8ee 100%);
 }
 
-@utility page-top {
-  padding-top: calc(var(--spacing) * 32);
-  @variant lg {
-    padding-top: calc(var(--spacing) * 36);
+/* Endless horizontal scroll: the track holds two identical copies, so moving it by half its
+   width loops seamlessly. Stops for people who prefer reduced motion. */
+@keyframes marquee-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility animate-marquee {
+  animation: marquee-x 50s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 
 /* ─────────────────────────────────────────────
-   PROSE — blog posts and legal pages
+   PROSE: blog posts (.blog-content) and legal pages (.legal-content)
 ───────────────────────────────────────────── */
 .blog-content,
 .legal-content {
-  color: var(--charcoal);
+  color: var(--color-charcoal);
   font-size: var(--text-body-lg);
   line-height: 1.8;
 }
@@ -255,22 +248,22 @@
 
 .blog-content h2,
 .legal-content h2 {
-  font-family: var(--font-tenor), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: var(--text-h3);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.2;
-  color: var(--foreground);
+  color: var(--color-foreground);
   margin-top: 2em;
 }
 
 .blog-content h3,
 .legal-content h3 {
-  font-family: var(--font-tenor), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: var(--text-h4);
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.3;
-  color: var(--foreground);
+  color: var(--color-foreground);
   margin-top: 1.6em;
 }
 
@@ -299,23 +292,23 @@
   top: 0.75em;
   width: 0.6em;
   height: 2px;
-  background: var(--accent);
+  background: var(--color-accent);
 }
 
 .blog-content strong,
 .legal-content strong {
-  color: var(--foreground);
+  color: var(--color-foreground);
   font-weight: 600;
 }
 
 .blog-content a,
 .legal-content a {
-  color: var(--accent);
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* Article text uses the same sizes as the rest of the site's pages (product, project and blog pages). */
+/* Blog articles use the same, smaller sizes as the site's other pages. */
 .blog-content {
   font-size: var(--text-body);
   line-height: 1.75;
@@ -330,32 +323,9 @@
 }
 
 .blog-content blockquote {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--color-accent);
   padding: 0.25em 0 0.25em 1.25em;
-  font-family: var(--font-tenor), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: var(--text-h5);
-  color: var(--foreground);
-}
-
-/* ─────────────────────────────────────────────
-   ANIMATIONS
-───────────────────────────────────────────── */
-@keyframes marquee-x {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes spark-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 1; }
-}
-
-.spark-pulse {
-  animation: spark-pulse 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .spark-pulse {
-    animation: none;
-  }
+  color: var(--color-foreground);
 }

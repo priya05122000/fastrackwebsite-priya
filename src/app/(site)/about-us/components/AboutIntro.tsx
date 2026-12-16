@@ -40,7 +40,7 @@ export default function AboutIntro() {
 
         <Reveal className="flex flex-col lg:col-span-6 lg:col-start-7" childrenMode stagger={0.08}>
           <p className="type-overline text-gray">Fast Track Metallic · About us</p>
-          <h1 className="type-display-md uppercase tracking-[0.04em]! mt-4">
+          <h1 className="type-display-md capitalize tracking-[0.07em]! mt-4">
             We make stainless steel work for business.
           </h1>
           <p className="type-body mt-6 text-gray">

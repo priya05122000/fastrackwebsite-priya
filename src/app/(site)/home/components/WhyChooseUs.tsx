@@ -14,8 +14,8 @@ export default function WhyChooseUs() {
             src="/logo/fasttrack-icon-white.png"
             alt=""
             aria-hidden
-            width={560}
-            height={331}
+            width={193}
+            height={219}
             sizes="96px"
             className="h-auto w-24 opacity-30 brightness-0 invert"
           />
@@ -23,7 +23,7 @@ export default function WhyChooseUs() {
 
         <Reveal className="flex flex-col lg:col-span-5" childrenMode stagger={0.08}>
           <p className="type-overline text-white/60">About us</p>
-          <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">
+          <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">
             Stainless steel manufacturing &amp; fabrication expertise
           </h2>
           <span aria-hidden className="mt-5 h-0.5 w-20 bg-white" />

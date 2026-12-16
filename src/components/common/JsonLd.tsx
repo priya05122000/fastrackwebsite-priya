@@ -11,7 +11,7 @@ export default function JsonLd() {
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    logo: `${SITE_URL}/logo/fasttrack-logo-white.png`,
+    logo: `${SITE_URL}/logo/fasttrack-logo-dark.png`,
     image: `${SITE_URL}/home/hero-fabrication.webp`,
     telephone: CONTACT.phone.tel,
     email: CONTACT.email,

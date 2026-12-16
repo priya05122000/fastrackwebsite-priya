@@ -17,13 +17,12 @@ export default function BlogCard({ post, headingLevel = "h3" }: { post: BlogPost
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </div>
-      <p className="type-overline text-gray">
-        {post.tags[0] && <>{post.tags[0]} · </>}
-        {date && <>{date} · </>}
-        {post.readMinutes} min read
-      </p>
-      <Heading className="type-h5 uppercase tracking-[0.04em]! -mt-1 transition-opacity group-hover:opacity-70">{post.title}</Heading>
+      {post.tags[0] && <p className="type-overline text-gray">{post.tags[0]}</p>}
+      <Heading className="type-h5 capitalize tracking-[0.07em]! -mt-1 transition-opacity group-hover:opacity-70">{post.title}</Heading>
       {post.excerpt && <p className="type-body-sm -mt-1 line-clamp-3 text-gray">{post.excerpt}</p>}
+      <p className="type-overline mt-auto text-gray/80">
+        {[date, `${post.readMinutes} min read`, post.author && `By ${post.author}`].filter(Boolean).join(" · ")}
+      </p>
     </Link>
   );
 }

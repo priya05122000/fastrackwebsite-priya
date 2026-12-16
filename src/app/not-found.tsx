@@ -15,10 +15,10 @@ export default function NotFound() {
     <main className="relative isolate flex min-h-dvh items-center overflow-hidden bg-primary text-white">
       <div className="mx-auto flex w-full max-w-[90%] flex-col gap-8 py-20 sm:max-w-156">
         <Link href="/" aria-label={`${SITE_NAME}, home`}>
-          <Image src="/logo/fasttrack-logo-white.png" alt={SITE_NAME} width={1834} height={331} className="h-10 w-auto" />
+          <Image src="/logo/fasttrack-logo-white.png" alt={SITE_NAME} width={998} height={219} className="h-10 w-auto" />
         </Link>
         <p className="type-display-2xl text-accent-bright">404</p>
-        <h1 className="type-display-sm uppercase tracking-[0.04em]!">This page has been cut from the sheet.</h1>
+        <h1 className="type-display-sm capitalize tracking-[0.07em]!">This page has been cut from the sheet.</h1>
         <p className="type-body-lg text-white/70">
           The page you&apos;re looking for doesn&apos;t exist or has moved. Try one of these instead:
         </p>

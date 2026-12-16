@@ -32,20 +32,20 @@ export default function Testimonial({ items }: { items: TestimonialItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <Section spacing="default" width="narrow" className="isolate overflow-hidden">
-      {/* Industrial photo at 10% opacity, faded into white at the top and bottom. */}
+    <Section spacing="default" width="narrow" className="isolate overflow-hidden bg-[#ebeaff]">
+      {/* Riveted steel-plate texture, tinted to the brand blue and kept faint, faded into the section colour at the top and bottom. */}
       <Image
-        src="/home/testimonial-bg.webp"
+        src="/home/testimonial-metal.webp"
         alt=""
         aria-hidden
         fill
         sizes="100vw"
-        className="-z-20 object-cover opacity-10"
+        className="-z-20 object-cover opacity-[0.10]"
       />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-white via-white/30 to-white" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-[#ebeaff] via-[#ebeaff]/30 to-[#ebeaff]" />
       <Reveal variant="zoom" className="flex flex-col items-center text-center">
         <p className="type-overline text-gray">Client testimonials</p>
-        <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">
+        <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">
           Trust built through
           <br />
           every project

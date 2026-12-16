@@ -61,22 +61,36 @@ export default function HeroBanner() {
   return (
     <section
       ref={rootRef}
-      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-white text-primary"
+      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-primary text-white"
     >
       <div data-hero-img className="absolute inset-0 -z-20 scale-110">
+        {/* Poster shows until the video loads, and stays for reduced-motion / no-video cases. */}
         <Image
           src="/home/hero-kitchen.webp"
-          alt="Stainless steel commercial kitchen fabricated by Fasttrack"
+          alt=""
+          aria-hidden
           fill
           priority
           sizes="100vw"
           className="object-cover object-center"
         />
+        <video
+          aria-hidden
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 h-full w-full object-cover object-center motion-reduce:hidden"
+        >
+          <source src="/home/hero-video.mp4" type="video/mp4" />
+        </video>
       </div>
-      {/* White wash: linear-gradient(0deg, #fff 0%, rgb(255 255 255 / 0.9) 50%, rgb(255 255 255 / 0.6) 100%). */}
+      {/* Light blue wash (#dfe8fb) so the navy text stays readable over the video. */}
+
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-linear-to-t from-white from-0% via-white/90 via-50% to-white/60 to-100%"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(4_2_134/0.5)_0%,rgb(4_2_134/0.46)_25%,rgb(4_2_134/0.4)_40%,rgb(4_2_134/0.3)_52%,rgb(4_2_134/0.18)_63%,rgb(4_2_134/0.08)_74%,rgb(4_2_134/0.03)_85%,rgb(4_2_134/0)_95%)]"
       />
 
       <div className={`w-full pt-28 pb-8 lg:pb-10 ${GUTTER_X}`}>
@@ -85,10 +99,10 @@ export default function HeroBanner() {
             fadeRefs.current[0] = el;
           }}
         >
-          <p className="type-overline text-gray">Fast Track Metallic</p>
+          <p className="type-overline text-white/70">Fast Track Metallic</p>
         </div>
 
-        <h1 className="type-display-md uppercase tracking-[0.04em]! mt-4 lg:mt-5">
+        <h1 className="type-display-md capitalize tracking-[0.07em]! mt-4 lg:mt-5">
           {LINES.map((line, i) => (
             <span key={line} className="block overflow-hidden pb-[0.06em]">
               <span
@@ -107,12 +121,12 @@ export default function HeroBanner() {
           ref={(el) => {
             fadeRefs.current[1] = el;
           }}
-          className="mt-8 border-t border-primary/15 pt-5 lg:mt-10"
+          className="mt-8 border-t border-white/20 pt-5 lg:mt-10"
         >
           <dl className="grid grid-cols-2 gap-x-8 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-12">
             {STATS.map((stat) => (
               <div key={stat.label} className="flex flex-col gap-1.5">
-                <dt className="type-overline order-2 text-gray">
+                <dt className="type-overline order-2 text-white/70">
                   {stat.label}
                 </dt>
                 <dd className="type-display-sm order-1"><RollingNumber value={stat.value} /></dd>

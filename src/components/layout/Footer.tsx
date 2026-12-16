@@ -27,7 +27,7 @@ export default async function Footer() {
         {/* Columns */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           <div className="flex flex-col gap-6 ">
-            <Image src="/logo/fasttrack-icon.png" alt="" aria-hidden width={511} height={331} sizes="62px" className="h-10 w-auto self-start" />
+            <Image src="/logo/fasttrack-icon.png" alt="" aria-hidden width={193} height={219} sizes="62px" className="h-10 w-auto self-start" />
             <p className="type-body-sm max-w-xs text-white/80">
               Precision sheet metal and stainless steel fabrication, built to ISO standards in
               Sharjah, UAE.
@@ -94,8 +94,8 @@ export default async function Footer() {
             <Image
               src="/logo/fasttrack-logo-white.png"
               alt={SITE_NAME}
-              width={1834}
-              height={331}
+              width={998}
+              height={219}
               sizes="(min-width: 1024px) 444px, (min-width: 640px) 355px, 266px"
               className="h-12 w-auto sm:h-16 lg:h-20"
             />

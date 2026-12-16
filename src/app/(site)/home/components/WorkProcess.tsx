@@ -31,7 +31,7 @@ export default function WorkProcess() {
       >
         <Reveal className="flex flex-col" childrenMode stagger={0.08}>
           <p className="type-overline text-gray">Engineering &amp; fabrication</p>
-          <h2 className="type-display-sm uppercase tracking-[0.04em]! mt-4">
+          <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">
             Precision engineering &amp; manufacturing expertise
           </h2>
           <p className="type-body-sm mt-6 max-w-lg text-gray">
