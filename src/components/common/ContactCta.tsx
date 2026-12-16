@@ -20,7 +20,7 @@ export default async function ContactCta({
   const products = (await getProducts()).data;
 
   return (
-    <Section spacing="default">
+    <Section spacing="default" className="bg-surface">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
         <Reveal className="flex flex-col gap-4 lg:col-span-5" childrenMode stagger={0.08}>
           <Eyebrow>Quick support</Eyebrow>
@@ -38,7 +38,7 @@ export default async function ContactCta({
           </div>
         </Reveal>
 
-        <Reveal className="border border-line bg-surface p-6 sm:p-8 lg:col-span-7">
+        <Reveal className="border border-line bg-white p-6 sm:p-8 lg:col-span-7">
           <EnquiryForm products={products} idPrefix="cta" />
         </Reveal>
       </div>

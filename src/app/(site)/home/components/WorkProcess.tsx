@@ -23,18 +23,18 @@ export default function WorkProcess() {
   }, []);
 
   return (
-    <Section spacing="default" className="bg-surface">
+    <Section spacing="default" className="bg-primary text-white">
       <div
         className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16"
         onMouseEnter={() => { pausedRef.current = true; }}
         onMouseLeave={() => { pausedRef.current = false; }}
       >
         <Reveal className="flex flex-col" childrenMode stagger={0.08}>
-          <p className="type-overline text-gray">Engineering &amp; fabrication</p>
-          <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">
+          <p className="type-overline text-white/60">Engineering &amp; fabrication</p>
+          <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4 text-white">
             Precision engineering &amp; manufacturing expertise
           </h2>
-          <p className="type-body-sm mt-6 max-w-lg text-gray">
+          <p className="type-body-sm mt-6 max-w-lg text-white/80">
             From CNC laser cutting and sheet metal bending to punching and laser welding, our
             fabrication equipment supports the production of stainless steel components and
             commercial products to project specifications.
@@ -55,16 +55,16 @@ export default function WorkProcess() {
                 >
                   <span
                     aria-hidden
-                    className={`h-0.5 w-full transition-colors duration-500 ${i <= active ? "bg-primary" : "bg-primary/20 group-hover:bg-primary/50"}`}
+                    className={`h-0.5 w-full transition-colors duration-500 ${i <= active ? "bg-white" : "bg-white/25 group-hover:bg-white/50"}`}
                   />
-                  <span className={`type-overline transition-colors ${i === active ? "text-primary" : "text-gray group-hover:text-primary"}`}>
+                  <span className={`type-overline transition-colors ${i === active ? "text-white" : "text-white/60 group-hover:text-white"}`}>
                     {item.title}
                   </span>
                 </button>
               ))}
             </div>
-            <p id="work-step-panel" role="tabpanel" aria-live="polite" className="type-body-sm mt-6 min-h-12 text-gray">
-              <span className="text-primary">{String(active + 1).padStart(2, "0")} · {step.title}.</span>{" "}
+            <p id="work-step-panel" role="tabpanel" aria-live="polite" className="type-body-sm mt-6 min-h-12 text-white/80">
+              <span className="text-white">{String(active + 1).padStart(2, "0")} · {step.title}.</span>{" "}
               {step.description}
             </p>
           </div>

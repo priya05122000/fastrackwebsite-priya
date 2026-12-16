@@ -18,6 +18,8 @@ interface ApiBlog {
   published_at: string | null;
   created_at: string | null;
   updated_at: string | null;
+  creator?: { name: string } | null;
+  updater?: { name: string } | null;
 }
 
 const WORDS_PER_MINUTE = 200;
@@ -33,6 +35,7 @@ function toPost(b: ApiBlog): BlogPost {
     updatedAt: b.updated_at?.slice(0, 10),
     readMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
     tags: b.tags ?? [],
+    author: (b.updater?.name ?? b.creator?.name)?.trim() || undefined,
     contentHtml: cleanHtml(b.description),
     is_published: true,
     metaTitle: b.meta_title?.trim() ?? "",

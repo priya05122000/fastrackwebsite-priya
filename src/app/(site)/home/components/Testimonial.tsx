@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, Star, UserRound } from "lucide-react";
 import MediaImage from "@/src/components/common/MediaImage";
 import Section from "@/src/components/common/Section";
@@ -32,17 +31,12 @@ export default function Testimonial({ items }: { items: TestimonialItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <Section spacing="default" width="narrow" className="isolate overflow-hidden bg-[#ebeaff]">
-      {/* Riveted steel-plate texture, tinted to the brand blue and kept faint, faded into the section colour at the top and bottom. */}
-      <Image
-        src="/home/testimonial-metal.webp"
-        alt=""
+    <Section spacing="default" width="narrow" className="isolate overflow-hidden">
+      {/* Brushed stainless-steel texture (the product material), faded out at the top and bottom. */}
+      <div
         aria-hidden
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover opacity-[0.10]"
+        className="absolute inset-0 -z-10 bg-[url('/home/testimonial-steel.webp')] bg-cover bg-center opacity-60 mask-[linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]"
       />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-[#ebeaff] via-[#ebeaff]/30 to-[#ebeaff]" />
       <Reveal variant="zoom" className="flex flex-col items-center text-center">
         <p className="type-overline text-gray">Client testimonials</p>
         <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">

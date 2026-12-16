@@ -92,7 +92,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       {others.length > 0 && (
         <Section spacing="default" className="bg-surface">
           <div className="mb-10 flex items-end justify-between gap-6">
-            <h2 className="type-display-sm capitalize tracking-[0.07em]!">Other product ranges</h2>
+            <div>
+              <Eyebrow>More from our range</Eyebrow>
+              <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">Other product ranges</h2>
+            </div>
             <TextLink href="/products" className="shrink-0">All products</TextLink>
           </div>
           <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

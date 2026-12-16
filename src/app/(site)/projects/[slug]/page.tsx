@@ -143,7 +143,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         {related.length > 0 && (
           <>
             <div className="mt-14 mb-10 flex items-end justify-between gap-6">
-              <h2 className="type-display-sm capitalize tracking-[0.07em]!">Related projects</h2>
+              <div>
+                <Eyebrow>More work</Eyebrow>
+                <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">Related projects</h2>
+              </div>
               <TextLink href={PROJECTS_HREF} className="shrink-0">All projects</TextLink>
             </div>
             <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

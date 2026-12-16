@@ -1,4 +1,5 @@
 import Section from "@/src/components/common/Section";
+import Eyebrow from "@/src/components/common/Eyebrow";
 import Reveal from "@/src/components/common/Reveal";
 import TextLink from "@/src/components/common/TextLink";
 import BlogCard from "@/src/components/cards/BlogCard";
@@ -7,9 +8,12 @@ import type { BlogPost } from "@/src/types";
 export default function LatestBlogs({ posts }: { posts: BlogPost[] }) {
   if (posts.length === 0) return null;
   return (
-    <Section spacing="default" className="bg-surface">
+    <Section spacing="default">
       <div className="flex items-end justify-between gap-6 border-b border-line pb-6">
-        <h2 className="type-display-sm capitalize tracking-[0.07em]!">Blogs</h2>
+        <div>
+          <Eyebrow>Latest articles</Eyebrow>
+          <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">Blogs</h2>
+        </div>
         <TextLink href="/blog" className="shrink-0">View all articles</TextLink>
       </div>
 
