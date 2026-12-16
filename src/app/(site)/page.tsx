@@ -36,7 +36,6 @@ export default async function HomePage() {
     getClients(),
   ]);
 
-  console.log("Blogs data:", blogs.data); // Log the blogs data to check its structure
 
   return (
     <>
