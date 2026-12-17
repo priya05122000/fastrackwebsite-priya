@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import MediaImage from "@/src/components/common/MediaImage";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Section from "@/src/components/common/Section";
 import Reveal from "@/src/components/common/Reveal";
 import TextLink from "@/src/components/common/TextLink";
@@ -106,10 +106,12 @@ function ProductsCarousel({ products }: { products: Product[] }) {
           </div>
         </Reveal>
 
+        {/* Each card is outlined; the wrapper closes the right edge of the last visible card. */}
+        <div className="mt-10 border-r border-primary/25 lg:mt-12">
         <ul
           ref={trackRef}
           onScroll={onScroll}
-          className="scrollbar-hide mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto lg:mt-12"
+          className="scrollbar-hide flex snap-x snap-mandatory overflow-x-auto"
         >
           {items.map(({ p, i, copy }) => {
             const clone = copy !== 1;
@@ -117,33 +119,51 @@ function ProductsCarousel({ products }: { products: Product[] }) {
               <li
                 key={`${copy}-${p.slug}`}
                 aria-hidden={clone || undefined}
-                className="w-[60%] shrink-0 snap-start sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-2.5rem)/3)]"
+                className="w-[75%] shrink-0 snap-start border-y border-l border-primary/25 sm:w-1/2 lg:w-1/3"
               >
-                <Link href={`/products/${p.slug}`} tabIndex={clone ? -1 : undefined} className="group flex flex-col gap-4">
-                  <div className="relative aspect-square overflow-hidden bg-catalogue">
-                    {p.image && (
-                      // Inner padding so wide products never touch the frame's edges.
-                      <div className="absolute inset-10">
-                        <MediaImage
-                          src={p.image.src}
-                          alt={clone ? "" : p.image.alt}
-                          fill
-                          sizes="(min-width: 640px) 33vw, 60vw"
-                          className="object-contain transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </div>
-                    )}
+                <Link
+                  href={`/products/${p.slug}`}
+                  tabIndex={clone ? -1 : undefined}
+                  className="group relative isolate flex aspect-3/4 flex-col justify-between overflow-hidden bg-catalogue p-5"
+                >
+                  {/* Brushed stainless-steel texture (as in the testimonials) behind each product. */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 -z-20 bg-[url('/home/testimonial-steel.webp')] bg-cover bg-center opacity-60"
+                  />
+                  {p.image && (
+                    // Picture sits between the number row and the title, whole and never cropped.
+                    <div className="absolute inset-x-6 top-14 bottom-28 -z-10">
+                      <MediaImage
+                        src={p.image.src}
+                        alt={clone ? "" : p.image.alt}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 75vw"
+                        className="object-contain transition-transform duration-700 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="flex items-start justify-between text-primary">
+                    <span className="type-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    <ArrowUpRight
+                      aria-hidden
+                      size={18}
+                      className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </div>
-                  <div className="flex flex-col gap-1.5">
-                    <span className="type-overline text-gray">{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="type-h5 capitalize tracking-[0.07em]!">{p.title}</h3>
-                    {p.summary && <p className="type-body-sm text-gray">{p.summary}</p>}
+                  <div className="flex flex-col gap-2">
+                    <h3 className="type-h5 font-semibold capitalize tracking-[0.07em]!">{p.title}</h3>
+                    <span className="type-label inline-flex items-center gap-2 text-primary">
+                      View details
+                      <ArrowRight aria-hidden size={14} className="transition-transform group-hover:translate-x-1" />
+                    </span>
                   </div>
                 </Link>
               </li>
             );
           })}
         </ul>
+        </div>
 
         <div className="mt-8 flex justify-end">
           <TextLink href="/products">All products</TextLink>

@@ -140,7 +140,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </div>
             <TextLink href="/products" className="shrink-0">All products</TextLink>
           </div>
-          <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid pt-px pl-px sm:grid-cols-2 lg:grid-cols-3 [&>*]:-mt-px [&>*]:-ml-px">
             {others.map((p) => (
               <li key={p.slug}>
                 <ProductCard product={p} index={all.indexOf(p)} />

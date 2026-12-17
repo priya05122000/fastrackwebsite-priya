@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useIsomorphicLayoutEffect } from "@/src/hooks/useIsomorphicLayoutEffect";
+import { prefersReducedMotion } from "@/src/lib/gsap/config";
 import ProductCard from "@/src/components/cards/ProductCard";
-import Reveal from "@/src/components/common/Reveal";
 import type { Product, ProductCategory } from "@/src/types";
 
 const ALL = "all";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /** All products with product-category tabs (only categories that have a product are offered). */
 export default function ProductGrid({ products, categories }: { products: Product[]; categories: ProductCategory[] }) {
@@ -23,7 +28,26 @@ export default function ProductGrid({ products, categories }: { products: Produc
     if (match) setFilter(match.id);
   }, [categories]);
 
+  const gridRef = useRef<HTMLDivElement>(null);
   const visible = filter === ALL ? products : products.filter((p) => p.categoryId === filter);
+
+  // Each row of cards rises and zooms in as it scrolls into view (cards entering together are staggered).
+  useIsomorphicLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || prefersReducedMotion()) return;
+    const ctx = gsap.context(() => {
+      const cards = Array.from(grid.children) as HTMLElement[];
+      gsap.set(cards, { opacity: 0, y: 48, scale: 0.94 });
+      ScrollTrigger.batch(cards, {
+        start: "top 92%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power3.out", stagger: 0.1, overwrite: true }),
+      });
+    }, grid);
+    return () => ctx.revert();
+  }, [filter, visible.length]);
+
   const tabClass = (active: boolean) =>
     `type-label border px-4 py-2 transition-colors ${
       active ? "border-primary bg-primary text-white" : "border-line text-gray hover:border-primary hover:text-primary"
@@ -59,16 +83,15 @@ export default function ProductGrid({ products, categories }: { products: Produc
       {visible.length === 0 ? (
         <p className="type-body mt-10 text-gray">Our product range is being updated. Please check back soon.</p>
       ) : (
-        <Reveal
+        <div
+          ref={gridRef}
           key={filter}
-          className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
-          childrenMode
-          stagger={0.08}
+          className="mt-8 grid pt-px pl-px sm:grid-cols-2 lg:grid-cols-3 [&>*]:-mt-px [&>*]:-ml-px"
         >
           {visible.map((product, i) => (
             <ProductCard key={product.slug} product={product} index={i} />
           ))}
-        </Reveal>
+        </div>
       )}
     </div>
   );
