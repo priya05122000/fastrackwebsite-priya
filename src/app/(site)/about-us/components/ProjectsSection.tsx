@@ -12,7 +12,8 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
   const items = projects.slice(0, 3);
   return (
     <Section spacing="default" id="projects" className="scroll-mt-16 bg-surface">
-      <SectionDecor side="right" />
+      <SectionDecor side="right" right="bundle" tilt={180} flush top />
+      <div className="mx-auto max-w-5xl">
       <Reveal className="mb-10 flex flex-col gap-4" childrenMode stagger={0.08}>
         <Eyebrow>Our projects</Eyebrow>
         <h2 className="type-display-sm capitalize tracking-[0.07em]!">Recent work</h2>
@@ -59,6 +60,7 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
           </li>
         ))}
       </ul>
+      </div>
     </Section>
   );
 }

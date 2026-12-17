@@ -28,8 +28,42 @@ export default function ProductGrid({ products, categories }: { products: Produc
     if (match) setFilter(match.id);
   }, [categories]);
 
+  const rootRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
   const visible = filter === ALL ? products : products.filter((p) => p.categoryId === filter);
+
+  // After picking any category (including "All"), show the list from its first card: scroll up so the
+  // component sits right under the navbar, with the tabs stuck on top of the first row. The component's
+  // own top is used (not the sticky tabs or the cards), so the target never depends on animations or on
+  // how long the new list is. Repeated for a moment because the scroll position can shift while the new
+  // list (a different length) and the card animations settle.
+  useIsomorphicLayoutEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    const NAVBAR = 64; // fixed navbar height (h-16)
+    const jump = () => {
+      const root = rootRef.current;
+      if (!root) return;
+      const target = root.getBoundingClientRect().top + window.scrollY - NAVBAR;
+      if (window.scrollY <= target + 1) return;
+      // The site scrolls through Lenis, which keeps its own scroll position: move it as well, or the
+      // next wheel scroll starts from its old position and drags the page away from the first card.
+      if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true, force: true });
+      else window.scrollTo({ top: target, behavior: "instant" });
+    };
+    jump();
+    const raf = window.requestAnimationFrame(jump);
+    const t1 = window.setTimeout(jump, 120);
+    const t2 = window.setTimeout(jump, 400);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [filter]);
 
   // Each row of cards rises and zooms in as it scrolls into view (cards entering together are staggered).
   useIsomorphicLayoutEffect(() => {
@@ -54,7 +88,7 @@ export default function ProductGrid({ products, categories }: { products: Produc
     }`;
 
   return (
-    <div>
+    <div ref={rootRef}>
       {tabs.length > 0 && (
         <div
           role="tablist" aria-label="Filter products by category"
@@ -86,7 +120,7 @@ export default function ProductGrid({ products, categories }: { products: Produc
         <div
           ref={gridRef}
           key={filter}
-          className="mt-8 grid pt-px pl-px sm:grid-cols-2 lg:grid-cols-3 [&>*]:-mt-px [&>*]:-ml-px"
+          className="mt-8 grid pt-px pl-px [overflow-anchor:none] sm:grid-cols-2 lg:grid-cols-3 [&>*]:-mt-px [&>*]:-ml-px"
         >
           {visible.map((product, i) => (
             <ProductCard key={product.slug} product={product} index={i} />

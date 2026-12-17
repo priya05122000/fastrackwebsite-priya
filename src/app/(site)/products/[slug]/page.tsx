@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { MessagesSquare, Plus } from "lucide-react";
 import Breadcrumbs from "@/src/components/common/Breadcrumbs";
 import Section from "@/src/components/common/Section";
-import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Button from "@/src/components/common/Button";
 import Reveal from "@/src/components/common/Reveal";
@@ -76,7 +75,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </Section>
 
       <Section spacing="default" className="bg-surface">
-        <SectionDecor side="right" />
         {hasDescription ? (
           <div className="blog-content" dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
         ) : (
@@ -102,7 +100,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       {product.faqs.length > 0 && (
         <Section spacing="default">
-          <SectionDecor side="left" />
           <div className="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-4 text-center">
             <Eyebrow>FAQ</Eyebrow>
             <h2 className="type-display-sm capitalize tracking-[0.07em]!">Frequently asked questions</h2>
@@ -118,7 +115,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </div>
             <div className="flex flex-col gap-3 lg:col-span-8">
               {product.faqs.map((f, i) => (
-                <details key={f.question} open={i === 0} className="group bg-surface p-5 transition-colors open:bg-primary/5">
+                <details key={f.question} name="product-faq" open={i === 0} className="group bg-surface p-5 transition-colors open:bg-primary/5">
                   <summary className="type-h5 flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
                     {f.question}
                     <Plus aria-hidden size={18} className="shrink-0 text-primary transition-transform group-open:rotate-45" />

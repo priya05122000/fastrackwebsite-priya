@@ -1,5 +1,4 @@
 import Section from "@/src/components/common/Section";
-import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Reveal from "@/src/components/common/Reveal";
 import TextLink from "@/src/components/common/TextLink";
@@ -10,7 +9,6 @@ export default function LatestBlogs({ posts }: { posts: BlogPost[] }) {
   if (posts.length === 0) return null;
   return (
     <Section spacing="default">
-      <SectionDecor side="right" />
       <div className="flex items-end justify-between gap-6 border-b border-line pb-6">
         <div>
           <Eyebrow>Latest articles</Eyebrow>

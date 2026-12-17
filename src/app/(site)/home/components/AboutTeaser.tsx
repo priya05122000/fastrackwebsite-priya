@@ -17,7 +17,7 @@ export default function AboutTeaser() {
   return (
     <div className="overflow-hidden bg-surface text-primary">
       <Section spacing="default">
-        <SectionDecor side="left" />
+        <SectionDecor side="left" left="gears" />
         <div className="relative grid gap-8 lg:grid-cols-12 lg:gap-16">
           <Reveal
             className="flex flex-col gap-2 lg:col-span-4"

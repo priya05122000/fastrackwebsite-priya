@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import MediaImage from "@/src/components/common/MediaImage";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -23,6 +23,8 @@ function ProductsCarousel({ products }: { products: Product[] }) {
   // Autoplay pauses while the pointer, a finger or keyboard focus is on the carousel.
   const pausedRef = useRef(false);
   const settleRef = useRef<number | undefined>(undefined);
+  // First visible product (0-based) and how many fit on screen, for the progress bar under the strip.
+  const [view, setView] = useState({ start: 0, count: 1 });
 
   /** Width of one card plus the gap, and of one full copy of the list. */
   const measure = useCallback(() => {
@@ -32,6 +34,15 @@ function ProductsCarousel({ products }: { products: Product[] }) {
     const step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(el).columnGap) || 0);
     return { el, step, set: step * products.length };
   }, [products.length]);
+
+  const updateView = useCallback(() => {
+    const m = measure();
+    if (!m) return;
+    const n = products.length;
+    const start = Math.round(m.el.scrollLeft / m.step) % n;
+    const count = Math.min(n, Math.max(1, Math.round(m.el.clientWidth / m.step)));
+    setView((v) => (v.start === start && v.count === count ? v : { start, count }));
+  }, [measure, products.length]);
 
   // Keep the scroll position inside the middle copy, so the strip never runs out either way.
   const recenter = useCallback(() => {
@@ -53,7 +64,17 @@ function ProductsCarousel({ products }: { products: Product[] }) {
     return () => window.removeEventListener("resize", onResize);
   }, [measure]);
 
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(updateView);
+    window.addEventListener("resize", updateView);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize", updateView);
+    };
+  }, [updateView]);
+
   const onScroll = () => {
+    updateView();
     window.clearTimeout(settleRef.current);
     settleRef.current = window.setTimeout(recenter, 150);
   };
@@ -107,7 +128,7 @@ function ProductsCarousel({ products }: { products: Product[] }) {
         </Reveal>
 
         {/* Each card is outlined; the wrapper closes the right edge of the last visible card. */}
-        <div className="mt-10 border-r border-primary/25 lg:mt-12">
+        <div className="mt-10 border-r border-primary/60 lg:mt-12">
         <ul
           ref={trackRef}
           onScroll={onScroll}
@@ -119,21 +140,21 @@ function ProductsCarousel({ products }: { products: Product[] }) {
               <li
                 key={`${copy}-${p.slug}`}
                 aria-hidden={clone || undefined}
-                className="w-[75%] shrink-0 snap-start border-y border-l border-primary/25 sm:w-1/2 lg:w-1/3"
+                className="w-[75%] shrink-0 snap-start border-y border-l border-primary/60 sm:w-1/2 lg:w-1/3"
               >
                 <Link
                   href={`/products/${p.slug}`}
                   tabIndex={clone ? -1 : undefined}
-                  className="group relative isolate flex aspect-3/4 flex-col justify-between overflow-hidden bg-catalogue p-5"
+                  className="group relative isolate flex aspect-4/5 flex-col justify-between overflow-hidden bg-catalogue p-5"
                 >
                   {/* Brushed stainless-steel texture (as in the testimonials) behind each product. */}
                   <div
                     aria-hidden
-                    className="absolute inset-0 -z-20 bg-[url('/home/testimonial-steel.webp')] bg-cover bg-center opacity-60"
+                    className="absolute inset-0 -z-20 bg-[url('/home/testimonial-steel.webp')] bg-cover bg-center opacity-25"
                   />
                   {p.image && (
                     // Picture sits between the number row and the title, whole and never cropped.
-                    <div className="absolute inset-x-6 top-14 bottom-28 -z-10">
+                    <div className="absolute inset-x-6 top-14 bottom-32 -z-10">
                       <MediaImage
                         src={p.image.src}
                         alt={clone ? "" : p.image.alt}
@@ -144,18 +165,15 @@ function ProductsCarousel({ products }: { products: Product[] }) {
                     </div>
                   )}
                   <div className="flex items-start justify-between text-primary">
-                    <span className="type-label tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                    <ArrowUpRight
-                      aria-hidden
-                      size={18}
-                      className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
+                    <span className="type-h3 font-bold leading-none tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                   </div>
-                  <div className="flex flex-col gap-2">
-                    <h3 className="type-h5 font-semibold capitalize tracking-[0.07em]!">{p.title}</h3>
-                    <span className="type-label inline-flex items-center gap-2 text-primary">
-                      View details
-                      <ArrowRight aria-hidden size={14} className="transition-transform group-hover:translate-x-1" />
+                  <div className="flex items-end justify-between gap-4">
+                    <h3 className="type-h5 capitalize tracking-[0.07em]!">{p.title}</h3>
+                    <span
+                      aria-hidden
+                      className="grid size-10 shrink-0 place-items-center rounded-full border border-primary/20 text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white"
+                    >
+                      <ArrowUpRight size={16} />
                     </span>
                   </div>
                 </Link>
@@ -163,6 +181,22 @@ function ProductsCarousel({ products }: { products: Product[] }) {
             );
           })}
         </ul>
+        </div>
+
+        {/* Progress: the blue bar shows which part of the range is on screen; the label gives its product numbers. */}
+        <div className="mt-6 flex items-center gap-6" aria-hidden>
+          <div className="relative h-px flex-1 bg-line">
+            <div
+              className="absolute -top-px h-0.5 bg-primary transition-[left,width] duration-500 ease-out"
+              style={{
+                left: `${(Math.min(view.start, products.length - view.count) / products.length) * 100}%`,
+                width: `${(view.count / products.length) * 100}%`,
+              }}
+            />
+          </div>
+          <span className="type-label tabular-nums text-primary">
+            {String(view.start + 1).padStart(2, "0")} — {String(((view.start + view.count - 1) % products.length) + 1).padStart(2, "0")}
+          </span>
         </div>
 
         <div className="mt-8 flex justify-end">

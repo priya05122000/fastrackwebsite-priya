@@ -13,7 +13,7 @@ export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
 
   return (
     <Section spacing="default" className="overflow-hidden">
-      <SectionDecor />
+      <SectionDecor side="right" right="bundle" tilt={180} flush top />
       <div className="mx-auto max-w-5xl">
         <Reveal
           className="flex flex-col gap-4 border-b border-line pb-8 md:flex-row md:items-end md:justify-between md:gap-10"

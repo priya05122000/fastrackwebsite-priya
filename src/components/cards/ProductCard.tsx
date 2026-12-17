@@ -1,6 +1,6 @@
 import MediaImage from "@/src/components/common/MediaImage";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/src/types";
 
 /**
@@ -12,12 +12,12 @@ export default function ProductCard({ product, index }: { product: Product; inde
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group relative isolate flex aspect-3/4 flex-col justify-between overflow-hidden border border-primary/25 bg-catalogue p-5"
+      className="group relative isolate flex aspect-4/5 flex-col justify-between overflow-hidden border border-primary/60 bg-catalogue p-5"
     >
-      <div aria-hidden className="absolute inset-0 -z-20 bg-[url('/home/testimonial-steel.webp')] bg-cover bg-center opacity-60" />
+      <div aria-hidden className="absolute inset-0 -z-20 bg-[url('/home/testimonial-steel.webp')] bg-cover bg-center opacity-20" />
       {product.image && (
         // Picture sits between the number row and the title, whole and never cropped.
-        <div className="absolute inset-x-6 top-14 bottom-28 -z-10">
+        <div className="absolute inset-x-6 top-14 bottom-32 -z-10">
           <MediaImage
             src={product.image.src}
             alt={product.image.alt}
@@ -28,18 +28,15 @@ export default function ProductCard({ product, index }: { product: Product; inde
         </div>
       )}
       <div className="flex items-start justify-between text-primary">
-        <span className="type-label tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-        <ArrowUpRight
-          aria-hidden
-          size={18}
-          className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        />
+        <span className="type-h3 font-bold leading-none tabular-nums">{String(index + 1).padStart(2, "0")}</span>
       </div>
-      <div className="flex flex-col gap-2">
-        <h3 className="type-h5 font-semibold capitalize tracking-[0.07em]!">{product.title}</h3>
-        <span className="type-label inline-flex items-center gap-2 text-primary">
-          View details
-          <ArrowRight aria-hidden size={14} className="transition-transform group-hover:translate-x-1" />
+      <div className="flex items-end justify-between gap-4">
+        <h3 className="type-h5 capitalize tracking-[0.07em]!">{product.title}</h3>
+        <span
+          aria-hidden
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-primary/20 text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white"
+        >
+          <ArrowUpRight size={16} />
         </span>
       </div>
     </Link>

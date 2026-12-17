@@ -24,7 +24,7 @@ export const CONTACT = {
 } as const;
 
 export const WORKING_HOURS = [
-  { days: "Monday – Friday", hours: "8:00 AM – 6:00 PM" },
+  { days: "Mon – Fri", hours: "8:00 AM – 6:00 PM" },
   { days: "Saturday", hours: "8:00 AM – 2:00 PM" },
   { days: "Sunday", hours: "Closed" },
 ] as const;

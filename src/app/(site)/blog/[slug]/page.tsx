@@ -5,7 +5,6 @@ import Breadcrumbs from "@/src/components/common/Breadcrumbs";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import BlogCard from "@/src/components/cards/BlogCard";
 import Section from "@/src/components/common/Section";
-import SectionDecor from "@/src/components/common/SectionDecor";
 import TextLink from "@/src/components/common/TextLink";
 import MediaImage from "@/src/components/common/MediaImage";
 import { getBlogBySlug, getBlogList } from "@/src/service/blogs";
@@ -133,7 +132,6 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       </Section>
 
       <Section spacing="default" className="bg-surface">
-        <SectionDecor side="left" />
         {(newer || older) && (
           <nav aria-label="Newer and older articles" className="grid grid-cols-2 gap-6 border-b border-line pb-8">
             {older ? (

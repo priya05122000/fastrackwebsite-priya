@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Breadcrumbs from "@/src/components/common/Breadcrumbs";
 import Section from "@/src/components/common/Section";
-import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Button from "@/src/components/common/Button";
 import Reveal from "@/src/components/common/Reveal";
@@ -87,7 +86,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {/* The story: the overview stays pinned on the left while the description scrolls. */}
       <Section spacing="default">
-        <SectionDecor side="right" />
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-0">
           <div className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-4 lg:pr-16">
             <Eyebrow>Project overview</Eyebrow>
@@ -108,7 +106,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {/* Previous / next + related */}
       <Section spacing="default" className="bg-surface">
-        <SectionDecor side="left" />
         {all.length > 1 && (
           <nav aria-label="Previous and next project" className="grid grid-cols-2 gap-6 border-b border-line pb-8">
             <Link href={`/projects/${prev.slug}`} className="group flex flex-col gap-2">

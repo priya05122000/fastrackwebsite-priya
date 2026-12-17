@@ -21,7 +21,7 @@ export default function AboutIntro() {
               className="object-cover"
             />
             <div className="absolute top-0 right-0  z-10 translate-x-[38%] translate-y-[-50%] leading-none">
-              <p className="type-display-xl font-sans! font-bold! text-primary">
+              <p className="type-display-xl font-sans! font-bold! text-primary text-[clamp(52px,7.5vw,104px)]! drop-shadow-[5px_8px_5px_rgb(150_156_190/0.75)]">
                 <RollingNumber value={String(FOUNDED_YEAR)} />
               </p>
               <p className="type-overline mt-2 text-right text-gray">Start in</p>

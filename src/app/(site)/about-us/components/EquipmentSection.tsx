@@ -1,6 +1,5 @@
 import { CircleDot, Cog, Flame, Scissors, Spline, type LucideIcon } from "lucide-react";
 import Section from "@/src/components/common/Section";
-import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Reveal from "@/src/components/common/Reveal";
 import Button from "@/src/components/common/Button";
@@ -16,7 +15,6 @@ const ICONS: Record<string, LucideIcon> = {
 export default function EquipmentSection() {
   return (
     <Section spacing="default">
-      <SectionDecor side="right" />
       <div>
         <Eyebrow>Our capabilities</Eyebrow>
         <h2 className="type-display-sm capitalize tracking-[0.07em]! mt-4">Metal fabrication processes</h2>
