@@ -1,5 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import Section from "@/src/components/common/Section";
+import SectionDecor from "@/src/components/common/SectionDecor";
 import Eyebrow from "@/src/components/common/Eyebrow";
 import Reveal from "@/src/components/common/Reveal";
 import EnquiryForm from "@/src/components/common/EnquiryForm";
@@ -70,6 +71,7 @@ export default async function ContactPage() {
 
       {/* Form */}
       <Section spacing="default" id="enquiry" className="scroll-mt-16 bg-surface">
+        <SectionDecor side="left" left="stack" flush bottom large />
         <div className="mx-auto flex max-w-5xl flex-col gap-12 lg:gap-16">
           <Reveal className="flex max-w-xl flex-col gap-4" childrenMode stagger={0.08}>
             <Eyebrow>Quick support</Eyebrow>

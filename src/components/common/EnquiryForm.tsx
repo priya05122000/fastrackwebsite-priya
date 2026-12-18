@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 import { SelectField, TextAreaField, TextField } from "@/src/components/ui/FormField";
 import { CONTACT } from "@/src/data/site";
 import { apiPost } from "@/src/lib/api";
-import { getRecaptchaToken, loadRecaptcha } from "@/src/lib/recaptcha";
 import type { Product } from "@/src/types";
 
 type Values = {
@@ -126,10 +125,7 @@ export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryF
 
     setSending(true);
     try {
-      // Without a reCAPTCHA site key (local development) the token is skipped; the API decides if that is allowed.
-      const token = await getRecaptchaToken("enquiry").catch(() => undefined);
       await apiPost("/api/appointment-request/create", {
-        token,
         name: `${values.firstName.trim()} ${values.lastName.trim()}`,
         email: values.email.trim() || undefined,
         phone_number: values.phone.trim(),
@@ -151,7 +147,7 @@ export default function EnquiryForm({ products, idPrefix = "enquiry" }: EnquiryF
   };
 
   return (
-    <form onSubmit={onSubmit} aria-busy={sending} onFocus={() => void loadRecaptcha().catch(() => {})} noValidate className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} aria-busy={sending} noValidate className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor={`${idPrefix}-trap`}>Leave this field empty</label>
         <input id={`${idPrefix}-trap`} name="hp_field" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
