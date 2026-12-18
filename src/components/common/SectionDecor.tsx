@@ -2,18 +2,17 @@ import Image from "next/image";
 
 /**
  * Faint stainless-steel photos (cut out on a transparent background) for the empty sides of a narrowed
- * section: stacked tubes, a bundle of upright tubes and two gear washers. Shown at low opacity so they read
+ * section: stacked tubes, and two gear washers. Shown at low opacity so they read
  * as a watermark behind the content. Purely visual: hidden from assistive tech and below the `xl`
  * breakpoint, where there is no spare space. The parent <Section> must be `relative` (Section already is).
  */
 /** Switch the decorations on or off for every section at once. */
 const SHOW_SECTION_DECOR = true;
 
-type Mark = "stack" | "bundle" | "gears";
+type Mark = "stack" | "gears";
 
 const ART: Record<Mark, { src: string; width: number; height: number; basePx: number }> = {
   stack: { src: "/decor/pipes-stack.webp", width: 900, height: 600, basePx: 320 },
-  bundle: { src: "/decor/pipes-bundle.webp", width: 900, height: 920, basePx: 256 },
   gears: { src: "/decor/gears.webp", width: 900, height: 795, basePx: 256 },
 };
 
@@ -26,7 +25,7 @@ function Art({ mark, tilt = 0, large = false, scale = 1 }: { mark: Mark; tilt?: 
 export default function SectionDecor({
   side = "both",
   left = "gears",
-  right = "bundle",
+  right = "stack",
   tilt = 0,
   flush = false,
   bottom = false,

@@ -2,7 +2,6 @@ import MediaImage from "@/src/components/common/MediaImage";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Section from "@/src/components/common/Section";
-import SectionDecor from "@/src/components/common/SectionDecor";
 import Reveal from "@/src/components/common/Reveal";
 import TextLink from "@/src/components/common/TextLink";
 import { PROJECTS_HREF } from "@/src/lib/site-links";
@@ -13,7 +12,6 @@ export default function ProjectsTeaser({ projects }: { projects: Project[] }) {
 
   return (
     <Section spacing="default" className="overflow-hidden">
-      <SectionDecor side="right" right="bundle" tilt={180} flush top />
       <div className="mx-auto max-w-5xl">
         <Reveal
           className="flex flex-col gap-4 border-b border-line pb-8 md:flex-row md:items-end md:justify-between md:gap-10"
